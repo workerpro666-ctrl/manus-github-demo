@@ -1,13 +1,38 @@
+/*
+ * Neo-Singularity Holdings Limited — Global Design System
+ * =========================================================
+ * Design Philosophy: Swiss Modernism 2.0 + Professional Enterprise
+ * VI System: Deep Navy #0A1628 | Silver Grey #A0AEC0 | Teal #00C4A7
+ * UI Framework: enterprise-services-ui-framework.md (strict compliance)
+ *
+ * Color Tokens (from UI framework spec, adapted with VI brand colors):
+ *   --ns-bg:         #F8FAFC  — Page background
+ *   --ns-surface:    #FFFFFF  — Cards, nav, elevated surfaces
+ *   --ns-primary:    #0A1628  — Primary text, buttons, headers (VI Deep Navy)
+ *   --ns-secondary:  #1E293B  — Secondary text, nav links
+ *   --ns-foreground: #0A1628  — Main text, headlines
+ *   --ns-muted:      #E9EDF1  — Badges, tags, dividers
+ *   --ns-muted-fg:   #64748B  — Subtext, descriptions
+ *   --ns-border:     #E2E8F0  — Subtle borders
+ *   --ns-accent:     #00C4A7  — CTA highlights, badges (VI Teal)
+ *   --ns-silver:     #A0AEC0  — Silver grey (VI)
+ *   --ns-footer:     #0A1628  — Footer background
+ *
+ * Typography: Geist (primary), Noto Sans SC / TC (CJK fallback)
+ * Border Radius: 4px (Swiss style, sharp)
+ * Section Padding: 80px desktop / 48px mobile
+ */
+
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -27,131 +52,407 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
+  /* === VI Brand Colors === */
+  --ns-deep-navy:   #0A1628;
+  --ns-silver-grey: #A0AEC0;
+  --ns-teal:        #00C4A7;
+
+  /* === UI Framework Color Tokens === */
+  --ns-bg:          #F8FAFC;
+  --ns-surface:     #FFFFFF;
+  --ns-primary:     #0A1628;
+  --ns-secondary:   #1E293B;
+  --ns-foreground:  #0A1628;
+  --ns-muted:       #E9EDF1;
+  --ns-muted-fg:    #64748B;
+  --ns-border:      #E2E8F0;
+  --ns-accent:      #00C4A7;
+  --ns-footer-bg:   #0A1628;
+
+  /* === Tailwind/shadcn compatibility === */
+  --radius: 0.25rem; /* 4px — Swiss style sharp corners */
+  --background: oklch(0.984 0.002 247.858);
+  --foreground: oklch(0.12 0.03 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
+  --card-foreground: oklch(0.12 0.03 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
+  --popover-foreground: oklch(0.12 0.03 255);
+  --primary: oklch(0.12 0.03 255);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.965 0.003 264.542);
+  --secondary-foreground: oklch(0.2 0.03 255);
+  --muted: oklch(0.965 0.003 264.542);
+  --muted-foreground: oklch(0.52 0.02 264.364);
+  --accent: oklch(0.72 0.16 178);
+  --accent-foreground: oklch(0.12 0.03 255);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
-}
-
-.dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --border: oklch(0.928 0.006 264.531);
+  --input: oklch(0.928 0.006 264.531);
+  --ring: oklch(0.72 0.16 178);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    box-sizing: border-box;
   }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--ns-bg);
+    color: var(--ns-foreground);
+    font-family: "Geist", "Noto Sans SC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
   }
+
+  /* === Typography Scale (from UI framework spec) === */
+  /* Display 1: 64px / 700 / -0.02em — Hero H1 */
+  .ns-display-1 {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.125;
+    letter-spacing: -0.02em;
+    color: var(--ns-foreground);
+  }
+
+  /* Display 2: 48px / 700 / -0.02em — Section headers */
+  .ns-display-2 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.1667;
+    letter-spacing: -0.02em;
+    color: var(--ns-foreground);
+  }
+
+  /* Title 1: 36px / 700 / -0.01em */
+  .ns-title-1 {
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.2222;
+    letter-spacing: -0.01em;
+    color: var(--ns-foreground);
+  }
+
+  /* Title 2: 24px / 600 / -0.01em */
+  .ns-title-2 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3333;
+    letter-spacing: -0.01em;
+    color: var(--ns-foreground);
+  }
+
+  /* Title 3: 20px / 600 */
+  .ns-title-3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--ns-foreground);
+  }
+
+  /* Body Large: 18px / 400 */
+  .ns-body-lg {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5556;
+    letter-spacing: 0;
+    color: var(--ns-muted-fg);
+  }
+
+  /* Body: 16px / 400 */
+  .ns-body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--ns-muted-fg);
+  }
+
+  /* Body Small: 14px / 400 */
+  .ns-body-sm {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4286;
+    letter-spacing: 0;
+    color: var(--ns-muted-fg);
+  }
+
+  /* Label: 13px / 500 / +0.02em */
+  .ns-label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2308;
+    letter-spacing: 0.02em;
+    color: var(--ns-muted-fg);
+  }
+
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
-  [type="button"]:not(:disabled),
-  [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
-  a[href],
-  select:not(:disabled),
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled) {
-    @apply cursor-pointer;
+  a[href] {
+    cursor: pointer;
   }
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
+  /* === Container (from UI framework: max 1280px, 80px horizontal padding) === */
+  .ns-container {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+  @media (max-width: 1023px) {
+    .ns-container {
+      padding-left: 40px;
+      padding-right: 40px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .ns-container {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* === Section Padding (80px desktop / 48px mobile) === */
+  .ns-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  @media (max-width: 767px) {
+    .ns-section {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+  }
+
+  /* === Section Backgrounds (alternating per spec) === */
+  .ns-bg-white  { background-color: #FFFFFF; }
+  .ns-bg-light  { background-color: #F8FAFC; }
+  .ns-bg-dark   { background-color: var(--ns-footer-bg); }
+
+  /* === Primary Button (spec: #1E293B → #334155 hover, 4px radius) === */
+  .ns-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--ns-primary);
+    color: #FFFFFF;
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    border: none;
+    transition: background-color 200ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ns-btn-primary:hover {
+    background-color: #1E293B;
+  }
+
+  .ns-btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  /* === Secondary Button (outline, spec: transparent, border #1E293B) === */
+  .ns-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: transparent;
+    color: var(--ns-primary);
+    padding: 16px 32px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.25;
+    border: 1.5px solid var(--ns-primary);
+    transition: background-color 200ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ns-btn-secondary:hover {
+    background-color: var(--ns-muted);
+  }
+
+  .ns-btn-secondary:active {
+    transform: scale(0.97);
+  }
+
+  /* === Tertiary Button (text link) === */
+  .ns-btn-tertiary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--ns-primary);
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    text-decoration: none;
+    transition: text-decoration 200ms ease;
+  }
+
+  .ns-btn-tertiary:hover {
+    text-decoration: underline;
+  }
+
+  /* === Badge/Pill (spec: #E9EDF1 bg, 9999px radius) === */
+  .ns-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--ns-muted);
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .ns-badge-accent {
+    background-color: rgba(0, 196, 167, 0.12);
+    color: #008a75;
+  }
+
+  .ns-badge-dot::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--ns-accent);
+    flex-shrink: 0;
+  }
+
+  /* === Service Card (Bento style) === */
+  .ns-card-service {
+    background-color: #FFFFFF;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--ns-border);
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+
+  .ns-card-service:hover {
+    box-shadow: 0 4px 16px rgba(10, 22, 40, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* === Feature Card (minimal, no background) === */
+  .ns-card-feature {
+    background: transparent;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--ns-border);
+  }
+
+  /* === Stats Card === */
+  .ns-card-stats {
+    background-color: #FFFFFF;
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  /* === Section Header Pattern === */
+  .ns-section-header {
+    margin-bottom: 48px;
+  }
+
+  .ns-section-eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ns-accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* === Teal accent line (VI brand element) === */
+  .ns-teal-line {
+    display: block;
+    width: 40px;
+    height: 2px;
+    background-color: var(--ns-accent);
+    margin-bottom: 16px;
+  }
+
+  /* === Form Inputs (spec: underline only) === */
+  .ns-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ns-border);
+    padding: 12px 0;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+    color: var(--ns-foreground);
+    transition: border-bottom-color 200ms ease;
+  }
+
+  .ns-input:focus {
+    border-bottom-color: var(--ns-primary);
+  }
+
+  /* === Scroll Animation Base === */
+  .ns-fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 400ms cubic-bezier(0.23, 1, 0.32, 1), transform 400ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .ns-fade-up.ns-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ns-fade-up {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* === Stagger delays for card groups === */
+  .ns-stagger-1 { transition-delay: 0ms; }
+  .ns-stagger-2 { transition-delay: 100ms; }
+  .ns-stagger-3 { transition-delay: 200ms; }
+  .ns-stagger-4 { transition-delay: 300ms; }
+  .ns-stagger-5 { transition-delay: 400ms; }
+
+  /* Legacy container compatibility */
   .container {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
+    padding-left: 1rem;
     padding-right: 1rem;
   }
 
@@ -161,17 +462,10 @@
   }
 
   @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
-      padding-right: 1.5rem;
-    }
+    .container { padding-left: 1.5rem; padding-right: 1.5rem; }
   }
 
   @media (min-width: 1024px) {
-    .container {
-      padding-left: 2rem; /* 32px - desktop padding */
-      padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
-    }
+    .container { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; }
   }
 }

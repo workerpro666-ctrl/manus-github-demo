@@ -1,25 +1,53 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
-
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Best Practices, Design Guide and Common Pitfalls
+/*
+ * Home Page — Neo-Singularity Holdings Limited
+ * =============================================
+ * Section order (per spec):
+ * 1. Header (sticky, white)
+ * 2. Hero (#FFFFFF)
+ * 3. Services (#F8FAFC)
+ * 4. How It Works (#FFFFFF)
+ * 5. Social Proof (#F8FAFC)
+ * 6. Contact (#FFFFFF)
+ * 7. Footer (#0A1628 dark)
  */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
 
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import ServicesSection from "@/components/ServicesSection";
+import HowItWorksSection from "@/components/HowItWorksSection";
+import SocialProofSection from "@/components/SocialProofSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
+
+export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <div
+      style={{
+        minHeight: "100vh",
+        backgroundColor: "#F8FAFC",
+        fontFamily: '"Geist", "Noto Sans SC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
+      }}
+    >
+      {/* 1. Sticky Header */}
+      <Header />
+
+      {/* 2. Hero — white bg, asymmetric 60/40 */}
+      <HeroSection />
+
+      {/* 3. Services — light bg, asymmetric Bento grid */}
+      <ServicesSection />
+
+      {/* 4. How It Works — white bg, 4-step horizontal */}
+      <HowItWorksSection />
+
+      {/* 5. Social Proof — light bg, stats row */}
+      <SocialProofSection />
+
+      {/* 6. Contact — white bg, 2-column form */}
+      <ContactSection />
+
+      {/* 7. Footer — dark bg */}
+      <Footer />
     </div>
   );
 }
