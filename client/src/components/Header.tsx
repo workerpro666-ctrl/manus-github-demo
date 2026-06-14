@@ -33,7 +33,7 @@ export default function Header() {
 
   const navLinks = [
     { label: t.nav.services, href: "#services" },
-    { label: t.nav.about, href: "#about" },
+    { label: t.nav.about, href: "/about" },
     { label: t.nav.insights, href: "#insights" },
     { label: t.nav.contact, href: "#contact" },
   ];
