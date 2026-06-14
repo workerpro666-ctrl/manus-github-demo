@@ -10,7 +10,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage, type Lang } from "@/contexts/LanguageContext";
 
-const LOGO_HORIZONTAL = "/manus-storage/logo_horizontal_69f9ed1e.png";
+const LOGO_HORIZONTAL = "/manus-storage/logo_horizontal_cropped_592a47fe.png";
 
 const LANG_LABELS: Record<Lang, string> = {
   "zh-TW": "繁",

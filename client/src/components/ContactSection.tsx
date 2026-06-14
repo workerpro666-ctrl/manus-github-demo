@@ -21,8 +21,8 @@ const CONTACT_INFO = {
     submitLabel: "提交諮詢",
     submittedMsg: "感謝您的諮詢，我們將盡快聯繫您。",
     infoItems: [
-      { label: "電郵", value: "info@neosingularity.com" },
-      { label: "電話", value: "+852 XXXX XXXX" },
+      { label: "電郵", value: "jacky@gmahltd.com" },
+      { label: "電話", value: "+852 6901 5448" },
       { label: "地址", value: "香港" },
     ],
   },
@@ -37,8 +37,8 @@ const CONTACT_INFO = {
     submitLabel: "提交咨询",
     submittedMsg: "感谢您的咨询，我们将尽快联系您。",
     infoItems: [
-      { label: "邮箱", value: "info@neosingularity.com" },
-      { label: "电话", value: "+852 XXXX XXXX" },
+      { label: "邮箱", value: "jacky@gmahltd.com" },
+      { label: "电话", value: "+852 6901 5448" },
       { label: "地址", value: "香港" },
     ],
   },
@@ -53,8 +53,8 @@ const CONTACT_INFO = {
     submitLabel: "Submit Inquiry",
     submittedMsg: "Thank you for your inquiry. We will be in touch shortly.",
     infoItems: [
-      { label: "Email", value: "info@neosingularity.com" },
-      { label: "Phone", value: "+852 XXXX XXXX" },
+      { label: "Email", value: "jacky@gmahltd.com" },
+      { label: "Phone", value: "+852 6901 5448" },
       { label: "Location", value: "Hong Kong" },
     ],
   },

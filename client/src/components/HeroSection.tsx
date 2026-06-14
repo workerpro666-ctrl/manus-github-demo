@@ -149,7 +149,7 @@ function HexagonVisual() {
         >
           {[
             { value: "200+", label: "企業客戶" },
-            { value: "15", label: "服務市場" },
+            { value: "5", label: "服務市場" },
           ].map((stat) => (
             <div
               key={stat.value}

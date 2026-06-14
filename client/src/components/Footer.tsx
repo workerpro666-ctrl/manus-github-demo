@@ -8,7 +8,7 @@
 
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const LOGO_HORIZONTAL = "/manus-storage/logo_horizontal_69f9ed1e.png";
+const LOGO_HORIZONTAL = "/manus-storage/logo_horizontal_transparent_3a06a9ed.png";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -39,10 +39,13 @@ export default function Footer() {
               src={LOGO_HORIZONTAL}
               alt="Neo-Singularity Holdings Limited"
               style={{
-                height: "44px",
+                height: "52px",
                 width: "auto",
+                maxWidth: "220px",
                 objectFit: "contain",
+                objectPosition: "left center",
                 marginBottom: "16px",
+                display: "block",
                 filter: "brightness(0) invert(1)",
               }}
             />
