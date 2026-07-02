@@ -14,6 +14,7 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
+import NewsSection from "@/components/NewsSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import SocialProofSection from "@/components/SocialProofSection";
 import ContactSection from "@/components/ContactSection";
@@ -36,6 +37,9 @@ export default function Home() {
 
       {/* 3. Services — light bg, asymmetric Bento grid */}
       <ServicesSection />
+
+      {/* 3.5. News — white bg, three-column card grid */}
+      <NewsSection />
 
       {/* 4. How It Works — white bg, 4-step horizontal */}
       <HowItWorksSection />
