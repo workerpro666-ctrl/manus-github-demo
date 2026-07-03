@@ -4,6 +4,7 @@
  * Spec: Form inputs — underline only (no box border)
  * Background: #FFFFFF
  * Layout: 2-column (info left, form right)
+ * Added: WeChat QR code section below contact info
  */
 
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -20,6 +21,8 @@ const CONTACT_INFO = {
     messageLabel: "業務需求簡述",
     submitLabel: "提交諮詢",
     submittedMsg: "感謝您的諮詢，我們將盡快聯繫您。",
+    wechatTitle: "關注微信公眾號",
+    wechatDesc: "掃描二維碼，關注我們的微信公眾號，獲取最新資訊和服務。",
     infoItems: [
       { label: "電郵", value: "jacky@gmahltd.com" },
       { label: "電話", value: "+852 6901 5448" },
@@ -36,6 +39,8 @@ const CONTACT_INFO = {
     messageLabel: "业务需求简述",
     submitLabel: "提交咨询",
     submittedMsg: "感谢您的咨询，我们将尽快联系您。",
+    wechatTitle: "关注微信公众号",
+    wechatDesc: "扫描二维码，关注我们的微信公众号，获取最新资讯和服务。",
     infoItems: [
       { label: "邮箱", value: "jacky@gmahltd.com" },
       { label: "电话", value: "+852 6901 5448" },
@@ -52,6 +57,8 @@ const CONTACT_INFO = {
     messageLabel: "Brief description of your needs",
     submitLabel: "Submit Inquiry",
     submittedMsg: "Thank you for your inquiry. We will be in touch shortly.",
+    wechatTitle: "Follow Our WeChat Official Account",
+    wechatDesc: "Scan the QR code to follow our WeChat official account for the latest updates and services.",
     infoItems: [
       { label: "Email", value: "jacky@gmahltd.com" },
       { label: "Phone", value: "+852 6901 5448" },
@@ -105,7 +112,7 @@ export default function ContactSection() {
             </p>
 
             {/* Contact info items */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0", marginBottom: "48px" }}>
               {copy.infoItems.map((item) => (
                 <div
                   key={item.label}
@@ -129,6 +136,56 @@ export default function ContactSection() {
                   </span>
                 </div>
               ))}
+            </div>
+
+            {/* WeChat QR Code Section */}
+            <div style={{ borderTop: "1px solid #E2E8F0", paddingTop: "32px" }}>
+              <h3 style={{ fontSize: "16px", fontWeight: 600, color: "#0A1628", marginBottom: "12px" }}>
+                {copy.wechatTitle}
+              </h3>
+              <p style={{ fontSize: "14px", color: "#64748B", marginBottom: "20px", maxWidth: "300px" }}>
+                {copy.wechatDesc}
+              </p>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  // Open WeChat QR code in new window
+                  window.open("/manus-storage/qrcode_for_gh_7cd294a9c1f6_430_e0b35ee8.jpg", "_blank");
+                }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "120px",
+                  height: "120px",
+                  border: "2px solid #E2E8F0",
+                  borderRadius: "8px",
+                  backgroundColor: "#F8FAFC",
+                  transition: "all 200ms ease",
+                  cursor: "pointer",
+                  textDecoration: "none",
+                }}
+                onMouseEnter={(e) => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.borderColor = "#00C4A7";
+                  el.style.backgroundColor = "#F0FDFB";
+                }}
+                onMouseLeave={(e) => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.borderColor = "#E2E8F0";
+                  el.style.backgroundColor = "#F8FAFC";
+                }}
+              >
+                <img
+                  src="/manus-storage/qrcode_for_gh_7cd294a9c1f6_430_e0b35ee8.jpg"
+                  alt="WeChat QR Code"
+                  style={{ width: "100%", height: "100%", borderRadius: "6px", objectFit: "cover" }}
+                />
+              </a>
+              <p style={{ fontSize: "12px", color: "#94A3B8", marginTop: "12px" }}>
+                {lang === "zh-TW" ? "點擊查看二維碼" : lang === "zh-CN" ? "点击查看二维码" : "Click to view QR code"}
+              </p>
             </div>
           </div>
 
