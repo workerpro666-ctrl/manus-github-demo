@@ -49,6 +49,7 @@ export default function Header() {
   const navLinks = [
     { label: t.nav.services, href: "#services" },
     { label: t.nav.about, href: "/about" },
+    { label: lang === "zh-TW" ? "香港勞工服務" : lang === "zh-CN" ? "香港劳工服务" : "HK Labor", href: "/services/hk-labor" },
     { label: t.nav.insights, href: "#insights" },
     { label: t.nav.contact, href: "#contact" },
   ];

@@ -185,7 +185,7 @@ const translations: Record<Lang, Translations> = {
             { label: "跨境服務", href: "#services" },
             { label: "管理諮詢", href: "#services" },
             { label: "科技與數位", href: "#services" },
-            { label: "香港勞工服務", href: "#services" },
+            { label: "香港勞工服務", href: "/services/hk-labor" },
           ],
         },
         {
@@ -327,7 +327,7 @@ const translations: Record<Lang, Translations> = {
             { label: "跨境服务", href: "#services" },
             { label: "管理咨询", href: "#services" },
             { label: "科技与数字", href: "#services" },
-            { label: "香港劳工服务", href: "#services" },
+            { label: "香港劳工服务", href: "/services/hk-labor" },
           ],
         },
         {
@@ -471,7 +471,7 @@ const translations: Record<Lang, Translations> = {
             { label: "Cross-Border Services", href: "#services" },
             { label: "Management Consulting", href: "#services" },
             { label: "Technology & Digital", href: "#services" },
-            { label: "HK Labor Services", href: "#services" },
+            { label: "HK Labor Services", href: "/services/hk-labor" },
           ],
         },
         {
