@@ -1,0 +1,20 @@
+CREATE TABLE `news` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`titleZhTW` text NOT NULL,
+	`titleZhCN` text NOT NULL,
+	`titleEn` text NOT NULL,
+	`descriptionZhTW` text NOT NULL,
+	`descriptionZhCN` text NOT NULL,
+	`descriptionEn` text NOT NULL,
+	`contentZhTW` text,
+	`contentZhCN` text,
+	`contentEn` text,
+	`categoryZhTW` varchar(64) NOT NULL,
+	`categoryZhCN` varchar(64) NOT NULL,
+	`categoryEn` varchar(64) NOT NULL,
+	`imageUrl` text,
+	`publishedAt` timestamp NOT NULL DEFAULT (now()),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `news_id` PRIMARY KEY(`id`)
+);

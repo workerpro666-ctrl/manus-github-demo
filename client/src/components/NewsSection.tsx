@@ -5,41 +5,47 @@
  * Layout: Asymmetric Bento-style grid (3 cols on desktop, 1 col on mobile)
  * No AI slop: Professional typography, subtle shadows, clean spacing
  * Placement: Below Services section
+ * Data Source: Database via tRPC
  */
 
-import { useLanguage, type Lang } from "@/contexts/LanguageContext";
-import { getAllNewsSorted, type News } from "@/lib/newsData";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { trpc } from "@/lib/trpc";
 import { formatDate } from "@/lib/utils";
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
-  company: { bg: "#E0F2FE", text: "#0369A1" }, // Light blue
-  industry: { bg: "#DBEAFE", text: "#1E40AF" }, // Slightly darker blue
-  "case-study": { bg: "#F0FDF4", text: "#15803D" }, // Light green
+  "公司動態": { bg: "#E0F2FE", text: "#0369A1" },
+  "公司动态": { bg: "#E0F2FE", text: "#0369A1" },
+  "Company News": { bg: "#E0F2FE", text: "#0369A1" },
+  "行業洞見": { bg: "#DBEAFE", text: "#1E40AF" },
+  "行业洞见": { bg: "#DBEAFE", text: "#1E40AF" },
+  "Insights": { bg: "#DBEAFE", text: "#1E40AF" },
+  "案例研究": { bg: "#F0FDF4", text: "#15803D" },
+  "Case Studies": { bg: "#F0FDF4", text: "#15803D" },
 };
 
 export default function NewsSection() {
   const { lang } = useLanguage();
-  const allNews = getAllNewsSorted();
+  const { data: allNews = [] } = trpc.news.list.useQuery();
 
   // Select 6 most recent news items
   const displayNews = allNews.slice(0, 6);
 
-  const getNewsTitle = (news: News): string => {
-    if (lang === "zh-TW") return news.titleZH;
-    if (lang === "zh-CN") return news.titleZHSimp;
-    return news.title;
+  const getNewsTitle = (news: any): string => {
+    if (lang === "zh-TW") return news.titleZhTW;
+    if (lang === "zh-CN") return news.titleZhCN;
+    return news.titleEn;
   };
 
-  const getNewsDescription = (news: News): string => {
-    if (lang === "zh-TW") return news.descriptionZH;
-    if (lang === "zh-CN") return news.descriptionZHSimp;
-    return news.description;
+  const getNewsDescription = (news: any): string => {
+    if (lang === "zh-TW") return news.descriptionZhTW;
+    if (lang === "zh-CN") return news.descriptionZhCN;
+    return news.descriptionEn;
   };
 
-  const getCategoryLabel = (news: News): string => {
-    if (lang === "zh-TW") return news.categoryLabelZH;
-    if (lang === "zh-CN") return news.categoryLabelZHSimp;
-    return news.categoryLabel;
+  const getCategoryLabel = (news: any): string => {
+    if (lang === "zh-TW") return news.categoryZhTW;
+    if (lang === "zh-CN") return news.categoryZhCN;
+    return news.categoryEn;
   };
 
   const sectionTitle = {
@@ -48,48 +54,24 @@ export default function NewsSection() {
     en: "Latest News",
   }[lang];
 
-  const sectionDesc = {
-    "zh-TW": "了解新奇點控股的最新發展、行業洞見和成功案例",
-    "zh-CN": "了解新奇点控股的最新发展、行业洞见和成功案例",
-    en: "Stay updated with our latest developments, industry insights, and success stories",
+  const sectionSubtitle = {
+    "zh-TW": "掌握行業最新動向與成功案例",
+    "zh-CN": "掌握行业最新动向与成功案例",
+    en: "Stay updated with industry insights and success stories",
   }[lang];
 
   return (
-    <section
-      id="news"
-      style={{
-        padding: "80px 0",
-        backgroundColor: "#FFFFFF",
-      }}
-    >
-      <div className="ns-container">
-        {/* Section header */}
-        <div
-          style={{
-            marginBottom: "60px",
-            maxWidth: "600px",
-          }}
-        >
-          <div
-            style={{
-              fontSize: "14px",
-              fontWeight: 600,
-              letterSpacing: "0.05em",
-              color: "#00C4A7",
-              marginBottom: "12px",
-              textTransform: "uppercase",
-            }}
-          >
-            {lang === "zh-TW" || lang === "zh-CN" ? "新聞中心" : "News Center"}
-          </div>
+    <section style={{ backgroundColor: "#FFFFFF", paddingTop: "80px", paddingBottom: "80px" }}>
+      <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: "24px", paddingRight: "24px" }}>
+        {/* Section Header */}
+        <div style={{ marginBottom: "64px", textAlign: "center" }}>
           <h2
             style={{
-              fontSize: "40px",
-              fontWeight: 700,
+              fontSize: "36px",
+              fontWeight: "700",
               color: "#0A1628",
-              marginBottom: "16px",
-              lineHeight: 1.2,
-              fontFamily: "Geist, -apple-system, sans-serif",
+              marginBottom: "12px",
+              fontFamily: '"Geist", -apple-system, BlinkMacSystemFont, sans-serif',
             }}
           >
             {sectionTitle}
@@ -97,140 +79,94 @@ export default function NewsSection() {
           <p
             style={{
               fontSize: "16px",
-              color: "#475569",
-              lineHeight: 1.6,
-              fontWeight: 400,
+              color: "#64748B",
+              fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
             }}
           >
-            {sectionDesc}
+            {sectionSubtitle}
           </p>
         </div>
 
-        {/* Three-column grid */}
+        {/* News Grid — 3 columns on desktop, 1 on mobile */}
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
             gap: "24px",
-            marginBottom: "40px",
-          }}
+          } as React.CSSProperties}
         >
-          {displayNews.map((news) => {
-            const categoryColor = CATEGORY_COLORS[news.category] || {
-              bg: "#F1F5F9",
+          {displayNews.map((newsItem: any, index: number) => {
+            const categoryColor = CATEGORY_COLORS[getCategoryLabel(newsItem)] || {
+              bg: "#F0F4F8",
               text: "#475569",
             };
 
             return (
-              <a
-                key={news.id}
-                href={news.link}
+              <div
+                key={newsItem.id || index}
                 style={{
-                  display: "flex",
-                  flexDirection: "column",
                   backgroundColor: "#FFFFFF",
                   border: "1px solid #E2E8F0",
-                  borderRadius: "8px",
+                  borderRadius: "12px",
                   overflow: "hidden",
-                  transition:
-                    "box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease",
-                  textDecoration: "none",
+                  transition: "all 0.2s ease-out",
                   cursor: "pointer",
-                  height: "100%",
+                  boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
                 }}
                 onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.boxShadow =
-                    "0 8px 24px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.04)";
-                  el.style.transform = "translateY(-4px)";
-                  el.style.borderColor = "#CBD5E1";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 16px rgba(0, 0, 0, 0.12)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
                 }}
                 onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.boxShadow = "none";
-                  el.style.transform = "translateY(0)";
-                  el.style.borderColor = "#E2E8F0";
+                  (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px rgba(0, 0, 0, 0.08)";
+                  (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
                 }}
               >
-                {/* Image placeholder or actual image */}
-                {news.image ? (
-                  <img
-                    src={news.image}
-                    alt={getNewsTitle(news)}
-                    style={{
-                      width: "100%",
-                      height: "200px",
-                      objectFit: "cover",
-                      backgroundColor: "#F1F5F9",
-                    }}
-                  />
-                ) : (
+                {/* Image Placeholder */}
+                {newsItem.imageUrl && (
                   <div
                     style={{
                       width: "100%",
                       height: "200px",
-                      backgroundColor: "#F8FAFC",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      borderBottom: "1px solid #E2E8F0",
+                      backgroundColor: "#F0F4F8",
+                      backgroundImage: `url(${newsItem.imageUrl})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
                     }}
-                  >
-                    <div
-                      style={{
-                        fontSize: "12px",
-                        color: "#94A3B8",
-                        fontWeight: 500,
-                      }}
-                    >
-                      {lang === "zh-TW" || lang === "zh-CN"
-                        ? "新聞圖片"
-                        : "News Image"}
-                    </div>
-                  </div>
+                  />
                 )}
 
                 {/* Content */}
-                <div
-                  style={{
-                    padding: "20px",
-                    display: "flex",
-                    flexDirection: "column",
-                    flex: 1,
-                  }}
-                >
-                  {/* Category tag */}
+                <div style={{ padding: "24px" }}>
+                  {/* Category Badge */}
                   <div
                     style={{
-                      display: "inline-flex",
-                      alignItems: "center",
+                      display: "inline-block",
                       backgroundColor: categoryColor.bg,
                       color: categoryColor.text,
+                      padding: "6px 12px",
+                      borderRadius: "6px",
                       fontSize: "12px",
-                      fontWeight: 600,
-                      letterSpacing: "0.02em",
-                      padding: "4px 10px",
-                      borderRadius: "4px",
+                      fontWeight: "600",
                       marginBottom: "12px",
-                      width: "fit-content",
+                      fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
                     }}
                   >
-                    {getCategoryLabel(news)}
+                    {getCategoryLabel(newsItem)}
                   </div>
 
                   {/* Title */}
                   <h3
                     style={{
                       fontSize: "18px",
-                      fontWeight: 600,
+                      fontWeight: "600",
                       color: "#0A1628",
-                      marginBottom: "12px",
-                      lineHeight: 1.4,
-                      flex: 1,
-                      fontFamily: "Geist, -apple-system, sans-serif",
+                      marginBottom: "8px",
+                      lineHeight: "1.4",
+                      fontFamily: '"Geist", -apple-system, BlinkMacSystemFont, sans-serif',
                     }}
                   >
-                    {getNewsTitle(news)}
+                    {getNewsTitle(newsItem)}
                   </h3>
 
                   {/* Description */}
@@ -238,16 +174,12 @@ export default function NewsSection() {
                     style={{
                       fontSize: "14px",
                       color: "#64748B",
-                      lineHeight: 1.5,
                       marginBottom: "16px",
-                      flex: 1,
-                      display: "-webkit-box",
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: "vertical",
-                      overflow: "hidden",
+                      lineHeight: "1.6",
+                      fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
                     }}
                   >
-                    {getNewsDescription(news)}
+                    {getNewsDescription(newsItem)}
                   </p>
 
                   {/* Date */}
@@ -255,63 +187,31 @@ export default function NewsSection() {
                     style={{
                       fontSize: "12px",
                       color: "#94A3B8",
-                      fontWeight: 500,
-                      marginTop: "auto",
+                      fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
                     }}
                   >
-                    {formatDate(news.date, lang)}
+                    {formatDate(newsItem.publishedAt as string, lang)}
                   </div>
                 </div>
-              </a>
+              </div>
             );
           })}
         </div>
 
-        {/* View all news link */}
-        <div
-          style={{
-            textAlign: "center",
-            paddingTop: "20px",
-            borderTop: "1px solid #E2E8F0",
-          }}
-        >
-          <a
-            href="#"
-            style={{
-              fontSize: "15px",
-              fontWeight: 600,
-              color: "#0A1628",
-              textDecoration: "none",
-              transition: "color 200ms ease",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "#00C4A7";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "#0A1628";
-            }}
-          >
-            {lang === "zh-TW" || lang === "zh-CN"
-              ? "查看所有新聞"
-              : "View All News"}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        {/* Empty State */}
+        {displayNews.length === 0 && (
+          <div style={{ textAlign: "center", padding: "48px 24px" }}>
+            <p
+              style={{
+                fontSize: "16px",
+                color: "#94A3B8",
+                fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
+              }}
             >
-              <line x1="5" y1="12" x2="11" y2="6" />
-              <polyline points="11 12 11 6 5 6" />
-            </svg>
-          </a>
-        </div>
+              {lang === "zh-TW" ? "暫無新聞" : lang === "zh-CN" ? "暂无新闻" : "No news available"}
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
