@@ -404,24 +404,14 @@ export default function HKLabor() {
             <div
               style={{
                 height: "400px",
-                backgroundColor: "#F0FDFB",
                 borderRadius: "8px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                border: "1px solid #E2E8F0",
+                overflow: "hidden",
+                backgroundImage: 'url(https://d2xsxph8kpxj0f.cloudfront.net/310519663691708226/Bva8ZLLvKxoeg9gk2fVBZR/hk-labor-hero-HkDs29Hy3RZavnQLRJL4Fj.webp)',
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
               }}
-            >
-              <div
-                style={{
-                  fontSize: "14px",
-                  color: "#94A3B8",
-                  fontWeight: 500,
-                }}
-              >
-                {lang === "zh-TW" || lang === "zh-CN" ? "服務視覺圖" : "Service Visual"}
-              </div>
-            </div>
+            />
           </div>
         </div>
       </section>
