@@ -153,7 +153,9 @@ export default function ServicesSection() {
 
                 {/* Learn more link */}
                 <a
-                  href="#contact"
+                  href={item.id === "technology" ? "https://ctpw.business" : "#contact"}
+                  target={item.id === "technology" ? "_blank" : undefined}
+                  rel={item.id === "technology" ? "noopener noreferrer" : undefined}
                   className="ns-btn-tertiary"
                   style={{ color: accent, fontSize: "13px", fontWeight: 600 }}
                 >
