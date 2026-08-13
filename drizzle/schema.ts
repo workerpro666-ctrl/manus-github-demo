@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -47,5 +47,21 @@ export const news = mysqlTable("news", {
 
 export type News = typeof news.$inferSelect;
 export type InsertNews = typeof news.$inferInsert;
+
+export const newsletterSubscribers = mysqlTable(
+  "newsletterSubscribers",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    email: varchar("email", { length: 320 }).notNull(),
+    source: varchar("source", { length: 64 }).default("industry_reports").notNull(),
+    subscribedAt: timestamp("subscribedAt").defaultNow().notNull(),
+  },
+  table => ({
+    emailUnique: uniqueIndex("newsletterSubscribers_email_unique").on(table.email),
+  }),
+);
+
+export type NewsletterSubscriber = typeof newsletterSubscribers.$inferSelect;
+export type InsertNewsletterSubscriber = typeof newsletterSubscribers.$inferInsert;
 
 // TODO: Add your tables here

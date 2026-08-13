@@ -63,3 +63,13 @@
 - [x] Upload generated PDFs to persistent webdev storage
 - [x] Add an Industry Reports section with downloadable PDF cards to the Insights / News area
 - [x] Verify download links, mobile layout, and save final checkpoint
+
+## Report Email Subscription System
+
+- [x] Add newsletter subscribers table to Drizzle schema
+- [x] Add subscription database helper and tRPC mutation
+- [x] Add multilingual newsletter subscription form component to IndustryReportsSection
+- [x] Verify subscription form validation, duplicate handling, responsive UI, and save checkpoint
+
+- [x] Test newsletter subscription validation and duplicate handling via database execution and Vitest
+- [x] Save checkpoint for the complete newsletter subscription feature

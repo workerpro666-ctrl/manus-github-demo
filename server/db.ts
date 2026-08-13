@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users, news, InsertNews } from "../drizzle/schema";
+import { InsertUser, users, news, InsertNews, newsletterSubscribers } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -128,6 +128,30 @@ export async function deleteNews(id: number) {
   
   const result = await db.delete(news).where(eq(news.id, id));
   return result;
+}
+
+export function normalizeNewsletterEmail(email: string) {
+  return email.trim().toLowerCase();
+}
+
+export async function subscribeToNewsletter(email: string, source = "industry_reports") {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  try {
+    await db.insert(newsletterSubscribers).values({
+      email: normalizeNewsletterEmail(email),
+      source,
+    });
+    return { subscribed: true } as const;
+  } catch (error) {
+    const dbError = error as { code?: string; errno?: number };
+    if (dbError.code === "ER_DUP_ENTRY" || dbError.errno === 1062) {
+      return { subscribed: false, alreadySubscribed: true } as const;
+    }
+    console.error("[Database] Failed to subscribe newsletter email:", error);
+    throw error;
+  }
 }
 
 // TODO: add feature queries here as your schema grows.

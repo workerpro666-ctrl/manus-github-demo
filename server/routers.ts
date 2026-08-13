@@ -3,7 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { getAllNews, createNews, updateNews, deleteNews } from "./db";
+import { getAllNews, createNews, updateNews, deleteNews, subscribeToNewsletter } from "./db";
 import { TRPCError } from "@trpc/server";
 
 export const appRouter = router({
@@ -18,6 +18,19 @@ export const appRouter = router({
         success: true,
       } as const;
     }),
+  }),
+
+  newsletter: router({
+    subscribe: publicProcedure
+      .input(
+        z.object({
+          email: z.string().trim().email().max(320),
+          source: z.string().trim().max(64).optional(),
+        }),
+      )
+      .mutation(async ({ input }) => {
+        return await subscribeToNewsletter(input.email, input.source ?? "industry_reports");
+      }),
   }),
 
   news: router({

@@ -15,6 +15,13 @@
       "when": 1783307979433,
       "tag": "0001_smooth_the_santerians",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1786636579267,
+      "tag": "0002_living_rhino",
+      "breakpoints": true
     }
   ]
 }

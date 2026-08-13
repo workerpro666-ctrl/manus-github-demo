@@ -4,8 +4,10 @@
  * Displays downloadable professional PDF reports generated with Typst.
  */
 
-import { FileText, Download } from "lucide-react";
+import { FileText, Download, Mail, Loader2 } from "lucide-react";
+import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { trpc } from "@/lib/trpc";
 
 interface Report {
   title: Record<string, string>;
@@ -86,6 +88,25 @@ const REPORTS: Report[] = [
 export default function IndustryReportsSection() {
   const { lang } = useLanguage();
   const currentLang = ["zh-TW", "zh-CN", "en"].includes(lang) ? lang : "zh-TW";
+  const [email, setEmail] = useState("");
+  const [subscriptionState, setSubscriptionState] = useState<"idle" | "success" | "already" | "error">("idle");
+  const subscribeMutation = trpc.newsletter.subscribe.useMutation();
+
+  const handleSubscribe = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubscriptionState("idle");
+
+    try {
+      const result = await subscribeMutation.mutateAsync({
+        email,
+        source: "industry_reports",
+      });
+      setSubscriptionState(result.alreadySubscribed ? "already" : "success");
+      if (result.subscribed) setEmail("");
+    } catch {
+      setSubscriptionState("error");
+    }
+  };
 
   const labels = {
     "zh-TW": {
@@ -95,6 +116,15 @@ export default function IndustryReportsSection() {
       download: "下載 PDF 報告",
       pages: "頁數",
       size: "檔案大小",
+      subscribeTitle: "訂閱最新研究報告",
+      subscribeSubtitle: "留下您的電郵，我們會在新報告發布時通知您。僅用於研究報告更新，可隨時取消。",
+      emailLabel: "電子郵件地址",
+      emailPlaceholder: "name@company.com",
+      subscribeCta: "訂閱報告更新",
+      subscribing: "提交中...",
+      success: "訂閱成功，我們會在新報告發布時通知您。",
+      already: "此電郵已經訂閱，謝謝您的關注。",
+      error: "提交失敗，請檢查電郵格式後再試。",
     },
     "zh-CN": {
       badge: "专业智库",
@@ -103,6 +133,15 @@ export default function IndustryReportsSection() {
       download: "下载 PDF 报告",
       pages: "页数",
       size: "文件大小",
+      subscribeTitle: "订阅最新研究报告",
+      subscribeSubtitle: "留下您的邮箱，我们会在新报告发布时通知您。仅用于研究报告更新，可随时取消。",
+      emailLabel: "电子邮箱地址",
+      emailPlaceholder: "name@company.com",
+      subscribeCta: "订阅报告更新",
+      subscribing: "提交中...",
+      success: "订阅成功，我们会在新报告发布时通知您。",
+      already: "此邮箱已经订阅，谢谢您的关注。",
+      error: "提交失败，请检查邮箱格式后再试。",
     },
     en: {
       badge: "Think Tank",
@@ -111,6 +150,15 @@ export default function IndustryReportsSection() {
       download: "Download PDF",
       pages: "Pages",
       size: "Size",
+      subscribeTitle: "Subscribe to research updates",
+      subscribeSubtitle: "Leave your email to receive new report announcements. Used only for research updates and cancellable at any time.",
+      emailLabel: "Email address",
+      emailPlaceholder: "name@company.com",
+      subscribeCta: "Subscribe",
+      subscribing: "Submitting...",
+      success: "You are subscribed. We will notify you when a new report is published.",
+      already: "This email is already subscribed. Thank you for your interest.",
+      error: "Something went wrong. Please check the email address and try again.",
     },
   }[currentLang];
 
@@ -195,6 +243,46 @@ export default function IndustryReportsSection() {
             </div>
           ))}
         </div>
+
+        <div className="report-subscribe" style={{ marginTop: "56px", padding: "32px", backgroundColor: "#0A1628", borderRadius: "12px", display: "grid", gridTemplateColumns: "1fr minmax(360px, 0.8fr)", gap: "32px", alignItems: "center" }}>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
+              <Mail size={18} color="#00C4A7" aria-hidden="true" />
+              <h3 style={{ color: "#FFFFFF", fontSize: "22px", fontWeight: 700, margin: 0 }}>{labels.subscribeTitle}</h3>
+            </div>
+            <p style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.7, margin: 0, maxWidth: "560px" }}>{labels.subscribeSubtitle}</p>
+          </div>
+          <form onSubmit={handleSubscribe} noValidate>
+            <label htmlFor="report-subscription-email" style={{ display: "block", color: "#E2E8F0", fontSize: "13px", fontWeight: 600, marginBottom: "8px" }}>{labels.emailLabel}</label>
+            <div style={{ display: "flex", gap: "10px" }} className="report-subscribe-form">
+              <input
+                id="report-subscription-email"
+                name="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={event => { setEmail(event.target.value); if (subscriptionState !== "idle") setSubscriptionState("idle"); }}
+                placeholder={labels.emailPlaceholder}
+                aria-describedby="report-subscription-status"
+                style={{ flex: 1, minWidth: 0, backgroundColor: "#FFFFFF", color: "#0A1628", border: "1px solid #CBD5E1", borderRadius: "6px", padding: "12px 14px", fontSize: "14px" }}
+              />
+              <button
+                type="submit"
+                disabled={subscribeMutation.isPending}
+                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", backgroundColor: "#00C4A7", color: "#0A1628", border: 0, borderRadius: "6px", padding: "12px 18px", minHeight: "46px", whiteSpace: "nowrap", fontSize: "14px", fontWeight: 700, cursor: subscribeMutation.isPending ? "wait" : "pointer" }}
+              >
+                {subscribeMutation.isPending ? <Loader2 size={16} className="spin-icon" aria-hidden="true" /> : null}
+                <span>{subscribeMutation.isPending ? labels.subscribing : labels.subscribeCta}</span>
+              </button>
+            </div>
+            <p id="report-subscription-status" role="status" aria-live="polite" style={{ minHeight: "22px", margin: "10px 0 0", color: subscriptionState === "error" ? "#FCA5A5" : "#99F6E4", fontSize: "13px", lineHeight: 1.5 }}>
+              {subscriptionState === "success" ? labels.success : null}
+              {subscriptionState === "already" ? labels.already : null}
+              {subscriptionState === "error" ? labels.error : null}
+            </p>
+          </form>
+        </div>
       </div>
 
       <style>{`
@@ -215,6 +303,28 @@ export default function IndustryReportsSection() {
         }
         .report-btn:hover {
           background-color: #1E293B !important;
+        }
+        .spin-icon {
+          animation: report-spin 700ms linear infinite;
+        }
+        @keyframes report-spin {
+          to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .spin-icon { animation: none; }
+          .report-card, .report-btn { transition: none !important; }
+        }
+        @media (max-width: 768px) {
+          .report-subscribe {
+            grid-template-columns: 1fr !important;
+            padding: 24px !important;
+          }
+          .report-subscribe-form {
+            flex-direction: column;
+          }
+          .report-subscribe-form button {
+            width: 100%;
+          }
         }
       `}</style>
     </section>
