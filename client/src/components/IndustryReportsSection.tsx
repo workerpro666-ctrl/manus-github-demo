@@ -74,7 +74,7 @@ const REPORTS: Report[] = [
     date: "2026年6月",
     pages: "5 頁",
     size: "133 KB",
-    pdfUrl: "/manus-storage/main_0ff45f4d.pdf",
+    pdfUrl: "/manus-storage/main_f028f469.pdf",
     description: {
       "zh-TW": "探討生成式 AI 與自動化系統在企業核心業務中的實施框架、回報評估與落地路徑。",
       "zh-CN": "探讨生成式 AI 与自动化系统在企业核心业务中的实施框架、回报评估与落地路径。",

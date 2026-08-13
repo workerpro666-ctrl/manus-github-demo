@@ -58,8 +58,8 @@
 
 ## Professional Industry Reports & PDF Downloads
 
-- [ ] Research and structure the 3 professional report topics (Labor Scheme, Outbound Trade, AI Tech)
-- [ ] Prepare Markdown sources and compile them into high-quality PDFs using Typst
-- [ ] Upload generated PDFs to persistent webdev storage
-- [ ] Add an Industry Reports section with downloadable PDF cards to the Insights / News area
-- [ ] Verify download links, mobile layout, and save final checkpoint
+- [x] Research and structure the 3 professional report topics (Labor Scheme, Outbound Trade, AI Tech)
+- [x] Prepare Markdown sources and compile them into high-quality PDFs using Typst
+- [x] Upload generated PDFs to persistent webdev storage
+- [x] Add an Industry Reports section with downloadable PDF cards to the Insights / News area
+- [x] Verify download links, mobile layout, and save final checkpoint
