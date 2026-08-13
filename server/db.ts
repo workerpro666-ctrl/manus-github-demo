@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, news, InsertNews } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -94,7 +94,7 @@ export async function getAllNews() {
   const db = await getDb();
   if (!db) return [];
   
-  const result = await db.select().from(news).orderBy(news.publishedAt);
+  const result = await db.select().from(news).orderBy(desc(news.publishedAt));
   return result;
 }
 

@@ -13,38 +13,33 @@ export function cn(...inputs: ClassValue[]) {
  * @returns Formatted date string
  */
 export function formatDate(
-  dateStr: string,
+  value: string | Date | number,
   lang: "zh-TW" | "zh-CN" | "en"
 ): string {
-  try {
-    const date = new Date(dateStr + "T00:00:00Z");
-    const year = date.getUTCFullYear();
-    const month = date.getUTCMonth() + 1;
-    const day = date.getUTCDate();
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
 
-    if (lang === "zh-TW") {
-      return `${year}年${month}月${day}日`;
-    } else if (lang === "zh-CN") {
-      return `${year}年${month}月${day}日`;
-    } else {
-      // English format: Jun 10, 2026
-      const monthNames = [
-        "Jan",
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec",
-      ];
-      return `${monthNames[month - 1]} ${day}, ${year}`;
-    }
-  } catch {
-    return dateStr;
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth() + 1;
+  const day = date.getUTCDate();
+
+  if (lang === "zh-TW" || lang === "zh-CN") {
+    return `${year}年${month}月${day}日`;
   }
+
+  const monthNames = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+  return `${monthNames[month - 1]} ${day}, ${year}`;
 }
