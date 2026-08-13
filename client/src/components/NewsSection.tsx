@@ -9,9 +9,17 @@
  */
 
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { formatDate } from "@/lib/utils";
+
+const CATEGORY_FILTERS = [
+  { key: "all", labels: { "zh-TW": "全部", "zh-CN": "全部", en: "All" } },
+  { key: "勞工服務", labels: { "zh-TW": "勞工服務", "zh-CN": "劳工服务", en: "Labor Services" } },
+  { key: "出海與跨境", labels: { "zh-TW": "出海與跨境", "zh-CN": "出海与跨境", en: "Going Global & Cross-border" } },
+  { key: "AI 科技", labels: { "zh-TW": "AI 科技", "zh-CN": "AI 科技", en: "AI Technology" } },
+] as const;
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
   "公司動態": { bg: "#E0F2FE", text: "#0369A1" },
@@ -27,10 +35,18 @@ const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
 export default function NewsSection() {
   const { lang } = useLanguage();
   const [, setLocation] = useLocation();
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const { data: allNews = [], isLoading, isError } = trpc.news.list.useQuery();
 
-  // Select 6 most recent news items
-  const displayNews = allNews.slice(0, 6);
+  const filteredNews = useMemo(
+    () => selectedCategory === "all"
+      ? allNews
+      : allNews.filter((item: any) => item.categoryZhTW === selectedCategory),
+    [allNews, selectedCategory],
+  );
+
+  // Select 6 most recent news items within the active category.
+  const displayNews = filteredNews.slice(0, 6);
 
   const getNewsTitle = (news: any): string => {
     if (lang === "zh-TW") return news.titleZhTW;
@@ -87,6 +103,39 @@ export default function NewsSection() {
           >
             {sectionSubtitle}
           </p>
+        </div>
+
+        <div
+          role="group"
+          aria-label={lang === "zh-TW" ? "新聞分類篩選" : lang === "zh-CN" ? "新闻分类筛选" : "News category filters"}
+          style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "8px", marginBottom: "32px" }}
+        >
+          {CATEGORY_FILTERS.map((filter) => {
+            const isActive = selectedCategory === filter.key;
+            return (
+              <button
+                key={filter.key}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setSelectedCategory(filter.key)}
+                style={{
+                  minHeight: "44px",
+                  padding: "0 16px",
+                  borderRadius: "999px",
+                  border: `1px solid ${isActive ? "#0A1628" : "#CBD5E1"}`,
+                  backgroundColor: isActive ? "#0A1628" : "#FFFFFF",
+                  color: isActive ? "#FFFFFF" : "#475569",
+                  fontSize: "13px",
+                  fontWeight: isActive ? 700 : 500,
+                  cursor: "pointer",
+                  transition: "background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out",
+                  fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
+                }}
+              >
+                {filter.labels[lang]}
+              </button>
+            );
+          })}
         </div>
 
         {/* News Grid — 3 columns on desktop, 1 on mobile */}

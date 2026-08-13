@@ -38,3 +38,12 @@
 
 - [x] Fix news detail date rendering so database timestamps display as localized dates instead of NaN
 - [x] Add a regression test for news detail date normalization
+
+## News Discovery and Case Studies
+
+- [x] Add accessible category filters to the homepage News Center for labor services, outbound and cross-border, and AI technology
+- [x] Add a same-category related articles section with three recommendations to NewsDetail
+- [x] Create editable enterprise case-study data structures for CrossBorder and Consulting pages
+- [x] Add case-study sections without fabricating customer names, testimonials,- [x] Add case-study sections without fabricating customer names, testimonials, ratings, or unsupported results
+- [x] Verify category filtering, related article routing, responsive layouts, and empty states
+- [x] Save a checkpoint after the requested discovery and case-study UX changes

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -82,6 +82,20 @@ export default function NewsDetail() {
 
   const newsItem = allNews.find((item: any) => String(item.id) === params.id);
 
+  const relatedNews = useMemo(() => {
+    if (!newsItem) return [];
+    const candidates = allNews.filter(
+      (item: any) => item.id !== newsItem.id && item.categoryZhTW === newsItem.categoryZhTW,
+    );
+    const seed = String(newsItem.id).split("").reduce((total, char) => total + char.charCodeAt(0), 0);
+    return [...candidates]
+      .sort((a: any, b: any) => {
+        const score = (item: any) => (Number(item.id) * 31 + seed) % 997;
+        return score(a) - score(b);
+      })
+      .slice(0, 3);
+  }, [allNews, newsItem]);
+
   const title = newsItem ? (lang === "zh-TW" ? newsItem.titleZhTW : lang === "zh-CN" ? newsItem.titleZhCN : newsItem.titleEn) : "";
   const description = newsItem ? (lang === "zh-TW" ? newsItem.descriptionZhTW : lang === "zh-CN" ? newsItem.descriptionZhCN : newsItem.descriptionEn) : "";
   const category = newsItem ? (lang === "zh-TW" ? newsItem.categoryZhTW : lang === "zh-CN" ? newsItem.categoryZhCN : newsItem.categoryEn) : "";
@@ -103,6 +117,14 @@ export default function NewsDetail() {
     if (!navigator.share) return;
     await navigator.share({ title, text: description, url: shareUrl });
   };
+
+  const getNewsTitle = (item: any) => lang === "zh-TW" ? item.titleZhTW : lang === "zh-CN" ? item.titleZhCN : item.titleEn;
+  const getNewsDescription = (item: any) => lang === "zh-TW" ? item.descriptionZhTW : lang === "zh-CN" ? item.descriptionZhCN : item.descriptionEn;
+  const relatedCopy = {
+    "zh-TW": { title: "相關文章推薦", read: "閱讀文章" },
+    "zh-CN": { title: "相关文章推荐", read: "阅读文章" },
+    en: { title: "Related articles", read: "Read article" },
+  }[lang];
 
   const pageShell = (children: React.ReactNode) => (
     <div style={{ minHeight: "100vh", backgroundColor: "#FFFFFF", fontFamily: '"Geist", "Noto Sans TC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif' }}>
@@ -180,11 +202,38 @@ export default function NewsDetail() {
 
         <div style={{ fontSize: "17px", lineHeight: 1.9, color: "#334155", whiteSpace: "pre-wrap", maxWidth: "720px" }}>{content}</div>
 
-        <div style={{ height: "1px", backgroundColor: "#E2E8F0", margin: "48px 0 24px" }} />
+        <div style={{ height: "1px", backgroundColor: "#E2E8F0", margin: "48px 0 32px" }} />
+
+        {relatedNews.length > 0 && (
+          <section aria-labelledby="related-news-title" style={{ marginBottom: "48px" }}>
+            <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "16px", marginBottom: "20px", flexWrap: "wrap" }}>
+              <h2 id="related-news-title" style={{ fontSize: "24px", fontWeight: 700, color: "#0A1628", margin: 0 }}>{relatedCopy.title}</h2>
+              <span style={{ fontSize: "12px", color: "#94A3B8" }}>{category}</span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "16px" }} className="related-news-grid">
+              {relatedNews.map((item: any) => (
+                <Link
+                  key={item.id}
+                  href={`/news/${item.id}`}
+                  aria-label={`${getNewsTitle(item)}: ${relatedCopy.read}`}
+                  style={{ display: "block", minHeight: "190px", padding: "20px", border: "1px solid #E2E8F0", borderRadius: "8px", color: "inherit", textDecoration: "none", backgroundColor: "#FFFFFF", transition: "transform 180ms ease-out, box-shadow 180ms ease-out" }}
+                  onMouseEnter={(event) => { event.currentTarget.style.transform = "translateY(-2px)"; event.currentTarget.style.boxShadow = "0 8px 16px rgba(10,22,40,0.08)"; }}
+                  onMouseLeave={(event) => { event.currentTarget.style.transform = "translateY(0)"; event.currentTarget.style.boxShadow = "none"; }}
+                >
+                  <span style={{ display: "block", marginBottom: "12px", fontSize: "12px", color: "#00A98F", fontWeight: 700 }}>{formatDate(item.publishedAt, lang)}</span>
+                  <h3 style={{ fontSize: "16px", lineHeight: 1.45, color: "#0A1628", margin: "0 0 10px", fontWeight: 650 }}>{getNewsTitle(item)}</h3>
+                  <p style={{ fontSize: "13px", lineHeight: 1.6, color: "#64748B", margin: 0 }}>{getNewsDescription(item)}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <button onClick={() => setLocation("/#insights")} className="ns-btn-secondary" style={{ minHeight: "44px", padding: "12px 20px" }}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M10 4l-4 4 4 4" /></svg>
           {t.back}
         </button>
+        <style>{`@media (max-width: 720px) { .related-news-grid { grid-template-columns: 1fr !important; } }`}</style>
       </article>
     </main>,
   );

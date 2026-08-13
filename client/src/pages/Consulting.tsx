@@ -83,6 +83,12 @@ const content = {
       { title: "實施", desc: "與客戶團隊協作落地，確保知識轉移" },
       { title: "追蹤", desc: "建立 KPI 體系，持續監測與迭代優化" },
     ],
+    casesTitle: "策略諮詢與組織優化模組",
+    casesSubtitle: "以下為常見的管理諮詢專案架構與實施範疇（可依企業現狀客製）：",
+    cases: [
+      { tag: "金融科技與合規", title: "跨境金融與合規治理架構設計", desc: "協助企業構建亞太區合規與風險管理架構，優化跨國營運流程，對接多國監管審查要求。" },
+      { tag: "營運與供應鏈", title: "零售與製造企業供應鏈數位重塑", desc: "基於數據分析診斷供應鏈瓶頸，制定精益管理與多渠道推廣路線圖，提升整體營運效率。" },
+    ],
     faqTitle: "常見問題",
     faqs: [
       { q: "諮詢項目通常需要多長時間？", a: "視項目範圍而定。策略診斷通常 4-6 週，全面的組織變革項目可能需要 3-6 個月。我們會在項目啟動前明確時間表與交付物。" },
@@ -141,6 +147,12 @@ const content = {
       { title: "实施", desc: "与客户团队协作落地，确保知识转移" },
       { title: "追踪", desc: "建立 KPI 体系，持续监测与迭代优化" },
     ],
+    casesTitle: "策略咨询与组织优化模块",
+    casesSubtitle: "以下为常见的管理咨询专案架构与实施范畴（可依企业现状客制）：",
+    cases: [
+      { tag: "金融科技与合规", title: "跨境金融与合规治理架构设计", desc: "协助企业构建亚太区合规与风险管理架构，优化跨国运营流程，对接多国监管审查要求。" },
+      { tag: "运营与供应链", title: "零售与制造企业供应链数字重塑", desc: "基于数据分析诊断供应链瓶颈，制定精益管理与多渠道推广路线图，提升整体运营效率。" },
+    ],
     faqTitle: "常见问题",
     faqs: [
       { q: "咨询项目通常需要多长时间？", a: "视项目范围而定。策略诊断通常 4-6 周，全面的组织变革项目可能需要 3-6 个月。我们会在项目启动前明确时间表与交付物。" },
@@ -198,6 +210,12 @@ const content = {
       { title: "Design", desc: "Develop strategic solutions with quantified outcomes and implementation paths" },
       { title: "Implement", desc: "Collaborate with client teams to execute, ensuring knowledge transfer" },
       { title: "Track", desc: "Establish KPI frameworks for continuous monitoring and iterative optimisation" },
+    ],
+    casesTitle: "Strategic Consulting & Optimisation Modules",
+    casesSubtitle: "Representative management consulting engagement frameworks (fully customisable):",
+    cases: [
+      { tag: "Fintech & Compliance", title: "Cross-Border Compliance & Governance Architecture", desc: "Assisting enterprises in designing regional compliance and risk management frameworks to navigate regulatory reviews." },
+      { tag: "Operations & Supply Chain", title: "Supply Chain Digital Transformation & Lean Management", desc: "Diagnosing operational bottlenecks using data analytics to formulate execution roadmaps and drive efficiency." },
     ],
     faqTitle: "Frequently Asked Questions",
     faqs: [
@@ -296,6 +314,25 @@ export default function Consulting() {
         </div>
       </section>
 
+      {/* Case Studies */}
+      <section style={{ backgroundColor: "#F8FAFC", padding: "80px 0" }}>
+        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ marginBottom: "48px", textAlign: "center" }}>
+            <h2 style={{ fontSize: "clamp(28px, 3vw, 36px)", fontWeight: 700, color: "#0A1628", marginBottom: "12px" }}>{t.casesTitle}</h2>
+            <p style={{ fontSize: "15px", color: "#64748B", maxWidth: "600px", margin: "0 auto" }}>{t.casesSubtitle}</p>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "24px" }} className="consulting-cases-grid">
+            {t.cases.map((item, idx) => (
+              <div key={idx} style={{ backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "10px", padding: "32px", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
+                <span style={{ display: "inline-block", backgroundColor: "#DBEAFE", color: "#1E40AF", fontSize: "12px", fontWeight: 600, padding: "4px 10px", borderRadius: "4px", marginBottom: "14px" }}>{item.tag}</span>
+                <h3 style={{ fontSize: "18px", fontWeight: 650, color: "#0A1628", marginBottom: "10px" }}>{item.title}</h3>
+                <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#475569", margin: 0 }}>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Accordion */}
       <section style={{ backgroundColor: "#FFFFFF", padding: "80px 0" }}>
         <div ref={faqRef.ref} style={{ maxWidth: "720px", margin: "0 auto", padding: "0 24px", opacity: faqRef.visible ? 1 : 0, transform: faqRef.visible ? "translateY(0)" : "translateY(20px)", transition: "all 500ms cubic-bezier(0.23,1,0.32,1)" }}>
@@ -330,6 +367,7 @@ export default function Consulting() {
           .consulting-hero-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
           .consulting-cap-grid { grid-template-columns: 1fr !important; }
           .consulting-process-grid { grid-template-columns: repeat(2, 1fr) !important; }
+          .consulting-cases-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
     </div>
