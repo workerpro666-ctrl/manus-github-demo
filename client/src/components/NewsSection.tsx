@@ -27,7 +27,7 @@ const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
 export default function NewsSection() {
   const { lang } = useLanguage();
   const [, setLocation] = useLocation();
-  const { data: allNews = [] } = trpc.news.list.useQuery();
+  const { data: allNews = [], isLoading, isError } = trpc.news.list.useQuery();
 
   // Select 6 most recent news items
   const displayNews = allNews.slice(0, 6);
@@ -63,11 +63,11 @@ export default function NewsSection() {
   }[lang];
 
   return (
-    <section style={{ backgroundColor: "#FFFFFF", paddingTop: "80px", paddingBottom: "80px" }}>
+    <section id="insights" aria-labelledby="news-section-title" aria-busy={isLoading} style={{ backgroundColor: "#FFFFFF", paddingTop: "80px", paddingBottom: "80px" }}>
       <div style={{ maxWidth: "1280px", margin: "0 auto", paddingLeft: "24px", paddingRight: "24px" }}>
         {/* Section Header */}
         <div style={{ marginBottom: "64px", textAlign: "center" }}>
-          <h2
+          <h2 id="news-section-title"
             style={{
               fontSize: "36px",
               fontWeight: "700",
@@ -97,15 +97,22 @@ export default function NewsSection() {
             gap: "24px",
           } as React.CSSProperties}
         >
-          {displayNews.map((newsItem: any, index: number) => {
+          {isLoading && [0, 1, 2].map((item) => (
+            <div key={`news-skeleton-${item}`} className="ns-news-skeleton" aria-hidden="true" style={{ height: "360px", border: "1px solid #E2E8F0", borderRadius: "12px", background: "linear-gradient(100deg, #F8FAFC 30%, #EEF2F6 50%, #F8FAFC 70%)", backgroundSize: "200% 100%", animation: "ns-skeleton 1.2s ease-in-out infinite" }} />
+          ))}
+
+          {!isLoading && displayNews.map((newsItem: any, index: number) => {
             const categoryColor = CATEGORY_COLORS[getCategoryLabel(newsItem)] || {
               bg: "#F0F4F8",
               text: "#475569",
             };
 
             return (
-              <div
+              <article
                 key={newsItem.id || index}
+                role="link"
+                tabIndex={newsItem.id ? 0 : -1}
+                aria-label={`${getNewsTitle(newsItem)}: ${lang === "zh-TW" ? "閱讀完整文章" : lang === "zh-CN" ? "阅读完整文章" : "Read full article"}`}
                 style={{
                   backgroundColor: "#FFFFFF",
                   border: "1px solid #E2E8F0",
@@ -116,6 +123,12 @@ export default function NewsSection() {
                   boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
                 }}
                 onClick={() => newsItem.id && setLocation(`/news/${newsItem.id}`)}
+                onKeyDown={(event) => {
+                  if (newsItem.id && (event.key === "Enter" || event.key === " ")) {
+                    event.preventDefault();
+                    setLocation(`/news/${newsItem.id}`);
+                  }
+                }}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 16px rgba(0, 0, 0, 0.12)";
                   (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
@@ -196,13 +209,13 @@ export default function NewsSection() {
                     {formatDate(newsItem.publishedAt as string, lang)}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
         {/* Empty State */}
-        {displayNews.length === 0 && (
+        {!isLoading && (isError || displayNews.length === 0) && (
           <div style={{ textAlign: "center", padding: "48px 24px" }}>
             <p
               style={{
@@ -211,11 +224,12 @@ export default function NewsSection() {
                 fontFamily: '"Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif',
               }}
             >
-              {lang === "zh-TW" ? "暫無新聞" : lang === "zh-CN" ? "暂无新闻" : "No news available"}
+              {isError ? (lang === "zh-TW" ? "新聞暫時無法載入，請稍後再試。" : lang === "zh-CN" ? "新闻暂时无法载入，请稍后再试。" : "News is temporarily unavailable. Please try again later.") : (lang === "zh-TW" ? "暫無新聞" : lang === "zh-CN" ? "暂无新闻" : "No news available")}
             </p>
           </div>
         )}
       </div>
+      <style>{`@keyframes ns-skeleton { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } } @media (prefers-reduced-motion: reduce) { .ns-news-skeleton { animation: none; } }`}</style>
     </section>
   );
 }

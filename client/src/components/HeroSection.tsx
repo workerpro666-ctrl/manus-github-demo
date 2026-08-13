@@ -240,8 +240,8 @@ export default function HeroSection() {
 
             {/* Headline — Display 1, 64px, -0.02em (spec) */}
             <h1
-              className="ns-display-1"
-              style={{ marginBottom: "20px", color: "#0A1628" }}
+              className="ns-display-1 ns-hero-headline"
+              style={{ marginBottom: "20px", color: "#0A1628", maxHeight: "2.3em", overflow: "hidden" }}
             >
               {t.hero.headline.map((line, i) => (
                 <span
@@ -293,10 +293,10 @@ export default function HeroSection() {
                 transition: "opacity 500ms cubic-bezier(0.23,1,0.32,1) 350ms, transform 500ms cubic-bezier(0.23,1,0.32,1) 350ms",
               }}
             >
-              <a href="#contact" className="ns-btn-primary">
+              <a href="#contact" className="ns-btn-primary" aria-label={t.hero.ctaPrimary}>
                 {t.hero.ctaPrimary}
               </a>
-              <a href="#services" className="ns-btn-secondary">
+              <a href="#services" className="ns-btn-secondary" aria-label={t.hero.ctaSecondary}>
                 {t.hero.ctaSecondary}
               </a>
             </div>

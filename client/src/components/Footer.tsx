@@ -7,11 +7,14 @@
  */
 
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useLocation } from "wouter";
 
 const LOGO_HORIZONTAL = "/manus-storage/logo_horizontal_transparent_3a06a9ed.png";
 
 export default function Footer() {
   const { t } = useLanguage();
+  const [location] = useLocation();
+  const normalizeHref = (href: string) => href.startsWith("#") && location !== "/" ? `/${href}` : href;
 
   return (
     <footer
@@ -91,7 +94,7 @@ export default function Footer() {
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <a
-                      href={link.href}
+                      href={normalizeHref(link.href)}
                       style={{
                         fontSize: "14px",
                         color: "#CBD5E1",
@@ -140,7 +143,7 @@ export default function Footer() {
             {t.footer.legal.map((link) => (
               <a
                 key={link.label}
-                href={link.href}
+                href={normalizeHref(link.href)}
                 style={{
                   fontSize: "13px",
                   color: "#64748B",

@@ -202,6 +202,19 @@
   a[href] {
     cursor: pointer;
   }
+
+  :focus-visible {
+    outline: 3px solid rgba(0, 196, 167, 0.52);
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 @layer components {
@@ -420,6 +433,11 @@
     border-bottom-color: var(--ns-primary);
   }
 
+  .ns-input:focus-visible {
+    outline: none;
+    box-shadow: 0 2px 0 var(--ns-accent);
+  }
+
   /* === Scroll Animation Base === */
   .ns-fade-up {
     opacity: 0;
@@ -433,6 +451,19 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
     .ns-fade-up {
       opacity: 1;
       transform: none;

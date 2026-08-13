@@ -228,9 +228,9 @@ export default function ServicesSection() {
                   <p className="ns-body" style={{ color: "#64748B", marginBottom: "20px" }}>
                     {item.description}
                   </p>
-                  <a href="#contact" className="ns-btn-tertiary" style={{ color: accent, fontSize: "13px", fontWeight: 600 }}>
+                  <a href="/services/hk-labor" className="ns-btn-tertiary" style={{ color: accent, fontSize: "13px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "6px" }}>
                     {t.services.learnMore}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M2 7h10M8 3l4 4-4 4" />
                     </svg>
                   </a>
@@ -247,7 +247,7 @@ export default function ServicesSection() {
                   className="hidden md:block"
                 >
                   <p style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#94A3B8", marginBottom: "12px" }}>
-                    {lang === "en" ? "Service Scope" : "服務範雇"}
+                    {lang === "en" ? "Service Scope" : lang === "zh-CN" ? "服务范围" : "服務範圍"}
                   </p>
                   {["外勞輸入計劃", "內地人才招聘", "勞工合規諮詢", "薪酬福利設計"].map((feat) => (
                     <div
@@ -300,10 +300,10 @@ export default function ServicesSection() {
                 className="ns-title-2"
                 style={{ color: "#FFFFFF", marginBottom: "10px" }}
               >
-                {lang === "en" ? "More Services" : "更多服務"}
+                {lang === "en" ? "More Services" : lang === "zh-CN" ? "更多服务" : "更多服務"}
               </h3>
               <p style={{ fontSize: "14px", color: "#94A3B8", lineHeight: 1.6 }}>
-                {lang === "en" ? "Additional service lines are being added. Contact us to discuss your specific needs." : "更多服務板塊持續擴展中，歡迎聯絡我們討論您的具體需求。"}
+                {lang === "en" ? "Additional service lines are being added. Contact us to discuss your specific needs." : lang === "zh-CN" ? "更多服务板块持续扩展中，欢迎联系我们讨论您的具体需求。" : "更多服務板塊持續擴展中，歡迎聯絡我們討論您的具體需求。"}
               </p>
             </div>
 

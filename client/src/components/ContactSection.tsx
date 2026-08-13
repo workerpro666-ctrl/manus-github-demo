@@ -192,7 +192,7 @@ export default function ContactSection() {
           {/* Right: Form */}
           <div>
             {submitted ? (
-              <div
+              <div role="status" aria-live="polite"
                 style={{
                   padding: "48px 32px",
                   border: "1px solid #E2E8F0",
@@ -228,6 +228,7 @@ export default function ContactSection() {
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
                   <div>
                     <label
+                      htmlFor="contact-name"
                       style={{
                         display: "block",
                         fontSize: "12px",
@@ -241,6 +242,9 @@ export default function ContactSection() {
                       {copy.nameLabel}
                     </label>
                     <input
+                      id="contact-name"
+                      name="name"
+                      autoComplete="name"
                       className="ns-input"
                       type="text"
                       required
@@ -251,6 +255,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <label
+                      htmlFor="contact-email"
                       style={{
                         display: "block",
                         fontSize: "12px",
@@ -264,6 +269,9 @@ export default function ContactSection() {
                       {copy.emailLabel}
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
+                      autoComplete="email"
                       className="ns-input"
                       type="email"
                       required
@@ -275,43 +283,50 @@ export default function ContactSection() {
                 </div>
 
                 <div>
-                  <label
-                    style={{
-                      display: "block",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      letterSpacing: "0.06em",
-                      textTransform: "uppercase",
-                      color: "#94A3B8",
-                      marginBottom: "8px",
-                    }}
-                  >
-                    {copy.companyLabel}
+                    <label
+                      htmlFor="contact-company"
+                      style={{
+                        display: "block",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                        color: "#94A3B8",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      {copy.companyLabel}
                   </label>
-                  <input
-                    className="ns-input"
-                    type="text"
-                    value={form.company}
+                    <input
+                      id="contact-company"
+                      name="company"
+                      autoComplete="organization"
+                      className="ns-input"
+                      type="text"
+                      value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     placeholder=""
                   />
                 </div>
 
                 <div>
-                  <label
-                    style={{
-                      display: "block",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      letterSpacing: "0.06em",
-                      textTransform: "uppercase",
-                      color: "#94A3B8",
-                      marginBottom: "8px",
-                    }}
-                  >
-                    {copy.messageLabel}
+                    <label
+                      htmlFor="contact-message"
+                      style={{
+                        display: "block",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        letterSpacing: "0.06em",
+                        textTransform: "uppercase",
+                        color: "#94A3B8",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      {copy.messageLabel}
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     className="ns-input"
                     rows={4}
                     value={form.message}
