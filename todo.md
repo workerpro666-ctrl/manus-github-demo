@@ -47,3 +47,11 @@
 - [x] Add case-study sections without fabricating customer names, testimonials,- [x] Add case-study sections without fabricating customer names, testimonials, ratings, or unsupported results
 - [x] Verify category filtering, related article routing, responsive layouts, and empty states
 - [x] Save a checkpoint after the requested discovery and case-study UX changes
+
+## Hero Video Replacement (15s Tech Software Promo)
+
+- [x] Audit HeroSection component and asset storage for video integration
+- [x] Draft 15-second multi-shot storyboard aligned with Neo-Singularity services
+- [x] Generate or compile the 15-second tech promo video asset
+- [x] Integrate video into HeroSection with autoplay, loop, muted props, fallback poster, and reduced-motion handling
+- [x] Verify video performance, mobile layout, and save checkpoint

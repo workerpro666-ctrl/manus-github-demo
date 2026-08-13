@@ -194,12 +194,22 @@ function HexagonVisual() {
 export default function HeroSection() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [videoError, setVideoError] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // Fade in on page load (spec: hero text fades in on load)
     const timer = setTimeout(() => setVisible(true), 100);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setReduceMotion(mediaQuery.matches);
+    updateMotionPreference();
+    mediaQuery.addEventListener("change", updateMotionPreference);
+    return () => mediaQuery.removeEventListener("change", updateMotionPreference);
   }, []);
 
   return (
@@ -302,7 +312,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: 40% — visual element */}
+          {/* RIGHT COLUMN: 40% — 15-second enterprise technology promo */}
           <div
             className="hero-visual"
             style={{
@@ -311,7 +321,49 @@ export default function HeroSection() {
               transition: "opacity 600ms cubic-bezier(0.23,1,0.32,1) 200ms, transform 600ms cubic-bezier(0.23,1,0.32,1) 200ms",
             }}
           >
-            <HexagonVisual />
+            {reduceMotion || videoError ? (
+              <HexagonVisual />
+            ) : (
+              <div
+                style={{
+                  position: "relative",
+                  minHeight: "460px",
+                  height: "100%",
+                  overflow: "hidden",
+                  borderRadius: "8px",
+                  background: "#0A1628",
+                }}
+              >
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  poster="/manus-storage/logo_icon_only_a1b2c3d4.png"
+                  onError={() => setVideoError(true)}
+                  aria-label="Neo-Singularity enterprise technology promo: cross-border connectivity, strategy, AI transformation, and growth"
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: "100%",
+                    minHeight: "460px",
+                    objectFit: "cover",
+                  }}
+                >
+                  <source src="/manus-storage/neo-singularity-hero_1f65524d.mp4" type="video/mp4" />
+                </video>
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    pointerEvents: "none",
+                    background: "linear-gradient(135deg, rgba(10,22,40,0.08), rgba(0,196,167,0.05))",
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -324,6 +376,10 @@ export default function HeroSection() {
         }
         @media (max-width: 767px) {
           .hero-visual {
+            min-height: 280px !important;
+          }
+          .hero-visual video,
+          .hero-visual > div {
             min-height: 280px !important;
           }
         }
