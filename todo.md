@@ -27,14 +27,14 @@
 
 ## 10 News Articles Publication (Labor, Outbound, AI Tech)
 
-- [ ] Verify 5 recent Hong Kong labor scheme events and policy updates
-- [ ] Verify 3 recent outbound/cross-border market expansion and trade updates
-- [ ] Verify 2 recent AI technology enterprise application updates
-- [ ] Insert all 10 verified articles into the news database in Traditional Chinese, Simplified Chinese, and English
-- [ ] Verify article listing, detail page routing, breadcrumbs, copy-link, and social sharing flows
-- [ ] Save checkpoint for the 10 published news articles
+- [x] Verify 5 recent Hong Kong labor scheme events and policy updates
+- [x] Verify 3 recent outbound/cross-border market expansion and trade updates
+- [x] Verify 2 recent AI technology enterprise application updates
+- [x] Insert all 10 verified articles into the news database in Traditional Chinese, Simplified Chinese, and English
+- [x] Verify article listing, detail page routing, breadcrumbs, copy-link, and social sharing flows
+- [x] Save checkpoint for the 10 published news articles
 
-- [ ] Sort the public news feed by newest publication date first
+- [x] Sort the public news feed by newest publication date first
 
-- [ ] Fix news detail date rendering so database timestamps display as localized dates instead of NaN
-- [ ] Add a regression test for news detail date normalization
+- [x] Fix news detail date rendering so database timestamps display as localized dates instead of NaN
+- [x] Add a regression test for news detail date normalization
