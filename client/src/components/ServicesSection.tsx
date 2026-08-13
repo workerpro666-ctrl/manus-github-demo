@@ -151,18 +151,26 @@ export default function ServicesSection() {
                   {item.description}
                 </p>
 
-                {/* Learn more link */}
-                <a
-                  href={item.id === "technology" ? "https://ctpw.business" : "#contact"}
+               {/* Learn more link */}
+               <a
+                  href={item.id === "technology" ? "https://ctpw.business" : item.id === "cross-border" ? "/services/cross-border" : item.id === "consulting" ? "/services/consulting" : item.id === "labor" ? "/services/hk-labor" : "#contact"}
                   target={item.id === "technology" ? "_blank" : undefined}
                   rel={item.id === "technology" ? "noopener noreferrer" : undefined}
                   className="ns-btn-tertiary"
-                  style={{ color: accent, fontSize: "13px", fontWeight: 600 }}
+                  style={{ color: accent, fontSize: "13px", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "6px", transition: "gap 200ms cubic-bezier(0.23,1,0.32,1)" }}
+                  onMouseEnter={e => { e.currentTarget.style.gap = "10px"; }}
+                  onMouseLeave={e => { e.currentTarget.style.gap = "6px"; }}
                 >
                   {t.services.learnMore}
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2 7h10M8 3l4 4-4 4" />
-                  </svg>
+                  {item.id === "technology" ? (
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M11 8.5V11a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1h2.5M8 2h4v4M6 8l6-6" />
+                    </svg>
+                  ) : (
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M2 7h10M8 3l4 4-4 4" />
+                    </svg>
+                  )}
                 </a>
               </div>
             );

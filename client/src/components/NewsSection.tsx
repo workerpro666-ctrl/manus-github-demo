@@ -9,6 +9,7 @@
  */
 
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { formatDate } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
 
 export default function NewsSection() {
   const { lang } = useLanguage();
+  const [, setLocation] = useLocation();
   const { data: allNews = [] } = trpc.news.list.useQuery();
 
   // Select 6 most recent news items
@@ -113,6 +115,7 @@ export default function NewsSection() {
                   cursor: "pointer",
                   boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
                 }}
+                onClick={() => newsItem.id && setLocation(`/news/${newsItem.id}`)}
                 onMouseEnter={(e) => {
                   (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 16px rgba(0, 0, 0, 0.12)";
                   (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
