@@ -2,9 +2,10 @@
  * Industry Reports Section — Neo-Singularity Holdings Limited
  * =========================================================
  * Displays downloadable professional PDF reports generated with Typst.
+ * Requires email verification before unlocking downloads.
  */
 
-import { FileText, Download, Mail, Loader2 } from "lucide-react";
+import { FileText, Download, Mail, Loader2, Lock, Unlock, CheckCircle2, AlertCircle } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trpc } from "@/lib/trpc";
@@ -152,20 +153,25 @@ export default function IndustryReportsSection() {
   const { lang } = useLanguage();
   const currentLang = ["zh-TW", "zh-CN", "en"].includes(lang) ? lang : "zh-TW";
   const [email, setEmail] = useState("");
+  const [isUnlocked, setIsUnlocked] = useState(false);
   const [subscriptionState, setSubscriptionState] = useState<"idle" | "success" | "already" | "error">("idle");
   const subscribeMutation = trpc.newsletter.subscribe.useMutation();
 
-  const handleSubscribe = async (event: FormEvent<HTMLFormElement>) => {
+  const handleUnlock = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!email || !email.includes("@")) {
+      setSubscriptionState("error");
+      return;
+    }
     setSubscriptionState("idle");
 
     try {
       const result = await subscribeMutation.mutateAsync({
         email,
-        source: "industry_reports",
+        source: "whitepaper_download_gate",
       });
+      setIsUnlocked(true);
       setSubscriptionState(result.alreadySubscribed ? "already" : "success");
-      if (result.subscribed) setEmail("");
     } catch {
       setSubscriptionState("error");
     }
@@ -173,62 +179,65 @@ export default function IndustryReportsSection() {
 
   const labels = {
     "zh-TW": {
-      badge: "專業智庫",
-      title: "行業研究報告與白皮書",
-      subtitle: "下載由新奇點控股研究部與搵得迅勞務智庫撰寫的深度行業白皮書，掌握政策動向與實務策略。",
-      download: "下載 PDF 報告",
-      pages: "頁數",
-      size: "檔案大小",
-      subscribeTitle: "訂閱最新研究報告",
-      subscribeSubtitle: "留下您的電郵，我們會在新報告發布時通知您。僅用於研究報告更新，可隨時取消。",
-      emailLabel: "電子郵件地址",
+      badge: "專業智庫與白皮書",
+      title: "行業研究報告與下載專區",
+      subtitle: "請先輸入您的商務電子郵件以解鎖並免費下載全部專業行業白皮書。",
+      gateTitle: "輸入電郵解鎖全部白皮書下載",
+      gateSubtitle: "解鎖後即可一鍵下載全套 6 份深度行業研究報告，並自動接收最新政策與智庫動態。",
+      emailLabel: "商務電子郵件",
       emailPlaceholder: "name@company.com",
-      subscribeCta: "訂閱報告更新",
-      subscribing: "提交中...",
-      success: "訂閱成功，我們會在新報告發布時通知您。",
-      already: "此電郵已經訂閱，謝謝您的關注。",
-      error: "提交失敗，請檢查電郵格式後再試。",
+      unlockCta: "立即解鎖下載",
+      unlocking: "驗證中...",
+      unlockedNotice: "驗證成功！下方所有白皮書已解鎖，您可以直接點擊下載。",
+      alreadyNotice: "此電郵已完成登記，下方白皮書已為您解鎖。",
+      errorNotice: "請輸入有效的電子郵件地址後再試。",
+      lockedDownload: "輸入電郵解鎖下載",
+      unlockedDownload: "下載 PDF 報告",
+      pages: "頁數",
+      size: "大小",
     },
     "zh-CN": {
-      badge: "专业智库",
-      title: "行业研究报告与白皮书",
-      subtitle: "下载由新奇点控股研究部与搵得迅劳务智库撰写的深度行业白皮书，掌握政策动向与实务策略。",
-      download: "下载 PDF 报告",
-      pages: "页数",
-      size: "文件大小",
-      subscribeTitle: "订阅最新研究报告",
-      subscribeSubtitle: "留下您的邮箱，我们会在新报告发布时通知您。仅用于研究报告更新，可随时取消。",
-      emailLabel: "电子邮箱地址",
+      badge: "专业智库与白皮书",
+      title: "行业研究报告与下载专区",
+      subtitle: "请先输入您的商务电子邮箱以解锁并免费下载全部专业行业白皮书。",
+      gateTitle: "输入邮箱解锁全部白皮书下载",
+      gateSubtitle: "解锁后即可一键下载全套 6 份深度行业研究报告，并自动接收最新政策与智库动态。",
+      emailLabel: "商务电子邮箱",
       emailPlaceholder: "name@company.com",
-      subscribeCta: "订阅报告更新",
-      subscribing: "提交中...",
-      success: "订阅成功，我们会在新报告发布时通知您。",
-      already: "此邮箱已经订阅，谢谢您的关注。",
-      error: "提交失败，请检查邮箱格式后再试。",
+      unlockCta: "立即解锁下载",
+      unlocking: "验证中...",
+      unlockedNotice: "验证成功！下方所有白皮书已解锁，您可以直接点击下载。",
+      alreadyNotice: "此邮箱已完成登记，下方白皮书已为您解锁。",
+      errorNotice: "请输入有效的电子邮箱地址后再试。",
+      lockedDownload: "输入邮箱解锁下载",
+      unlockedDownload: "下载 PDF 报告",
+      pages: "页数",
+      size: "大小",
     },
     en: {
-      badge: "Think Tank",
-      title: "Industry Reports & Whitepapers",
-      subtitle: "Download in-depth whitepapers published by Neo-Singularity Research to navigate policy and strategy.",
-      download: "Download PDF",
+      badge: "Think Tank & Whitepapers",
+      title: "Industry Reports & Download Center",
+      subtitle: "Enter your business email below to unlock and download all professional whitepapers for free.",
+      gateTitle: "Enter Email to Unlock All Whitepapers",
+      gateSubtitle: "Instantly unlock and download all 6 in-depth industry reports and receive future updates.",
+      emailLabel: "Business Email",
+      emailPlaceholder: "name@company.com",
+      unlockCta: "Unlock Downloads",
+      unlocking: "Verifying...",
+      unlockedNotice: "Verified successfully! All whitepapers below are now unlocked for download.",
+      alreadyNotice: "This email is already registered. Whitepapers are unlocked.",
+      errorNotice: "Please enter a valid email address and try again.",
+      lockedDownload: "Enter Email to Unlock",
+      unlockedDownload: "Download PDF",
       pages: "Pages",
       size: "Size",
-      subscribeTitle: "Subscribe to research updates",
-      subscribeSubtitle: "Leave your email to receive new report announcements. Used only for research updates and cancellable at any time.",
-      emailLabel: "Email address",
-      emailPlaceholder: "name@company.com",
-      subscribeCta: "Subscribe",
-      subscribing: "Submitting...",
-      success: "You are subscribed. We will notify you when a new report is published.",
-      already: "This email is already subscribed. Thank you for your interest.",
-      error: "Something went wrong. Please check the email address and try again.",
     },
   }[currentLang];
 
   return (
     <section id="reports" style={{ backgroundColor: "#F8FAFC", padding: "96px 0", borderTop: "1px solid #E2E8F0" }}>
       <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ textAlign: "center", marginBottom: "56px" }}>
+        <div style={{ textAlign: "center", marginBottom: "48px" }}>
           <span className="ns-badge ns-badge-dot" style={{ marginBottom: "16px", display: "inline-block" }}>
             {labels.badge}
           </span>
@@ -239,6 +248,75 @@ export default function IndustryReportsSection() {
             {labels.subtitle}
           </p>
         </div>
+
+        {/* Email Gate Box */}
+        {!isUnlocked ? (
+          <div style={{ maxWidth: "720px", margin: "0 auto 56px auto", backgroundColor: "#0A1628", borderRadius: "16px", padding: "40px", color: "#FFFFFF", boxShadow: "0 10px 30px rgba(10,22,40,0.15)" }}>
+            <div style={{ textAlign: "center", marginBottom: "24px" }}>
+              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "48px", height: "48px", borderRadius: "50%", backgroundColor: "rgba(0,196,167,0.15)", color: "#00C4A7", marginBottom: "12px" }}>
+                <Lock size={22} />
+              </div>
+              <h3 style={{ fontSize: "20px", fontWeight: 700, marginBottom: "8px" }}>{labels.gateTitle}</h3>
+              <p style={{ fontSize: "14px", color: "#CBD5E1", margin: 0, lineHeight: 1.6 }}>{labels.gateSubtitle}</p>
+            </div>
+
+            <form onSubmit={handleUnlock} noValidate style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={e => { setEmail(e.target.value); if (subscriptionState === "error") setSubscriptionState("idle"); }}
+                placeholder={labels.emailPlaceholder}
+                style={{
+                  flex: "1 1 280px",
+                  padding: "14px 18px",
+                  borderRadius: "6px",
+                  border: "1px solid rgba(255,255,255,0.2)",
+                  backgroundColor: "rgba(255,255,255,0.07)",
+                  color: "#FFFFFF",
+                  fontSize: "15px",
+                  outline: "none",
+                }}
+              />
+              <button
+                type="submit"
+                disabled={subscribeMutation.isPending}
+                style={{
+                  backgroundColor: "#00C4A7",
+                  color: "#0A1628",
+                  fontWeight: 700,
+                  padding: "14px 28px",
+                  borderRadius: "6px",
+                  border: "none",
+                  cursor: subscribeMutation.isPending ? "wait" : "pointer",
+                  fontSize: "15px",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  flexShrink: 0,
+                  transition: "background-color 150ms ease",
+                }}
+              >
+                {subscribeMutation.isPending ? <Loader2 size={16} className="spin-icon" aria-hidden="true" /> : <Unlock size={16} />}
+                <span>{subscribeMutation.isPending ? labels.unlocking : labels.unlockCta}</span>
+              </button>
+            </form>
+
+            {subscriptionState === "error" && (
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "14px", color: "#F87171", fontSize: "13px", fontWeight: 600 }}>
+                <AlertCircle size={16} />
+                <span>{labels.errorNotice}</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div style={{ maxWidth: "720px", margin: "0 auto 40px auto", backgroundColor: "#064E3B", border: "1px solid #059669", borderRadius: "12px", padding: "20px 24px", color: "#ECFDF5", display: "flex", alignItems: "center", gap: "12px" }}>
+            <CheckCircle2 size={22} color="#34D399" style={{ flexShrink: 0 }} />
+            <div style={{ fontSize: "14px", fontWeight: 600 }}>
+              {subscriptionState === "already" ? labels.alreadyNotice : labels.unlockedNotice}
+            </div>
+          </div>
+        )}
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "24px" }} className="reports-grid">
           {REPORTS.map((report, idx) => (
@@ -254,6 +332,7 @@ export default function IndustryReportsSection() {
                 justifyContent: "space-between",
                 boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
                 transition: "transform 200ms cubic-bezier(0.23,1,0.32,1), box-shadow 200ms cubic-bezier(0.23,1,0.32,1)",
+                opacity: isUnlocked ? 1 : 0.85,
               }}
               className="report-card"
             >
@@ -278,73 +357,63 @@ export default function IndustryReportsSection() {
                   <span>•</span>
                   <span>{labels.size}: {report.size}</span>
                 </div>
-                <a
-                  href={report.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "8px",
-                    width: "100%",
-                    backgroundColor: "#0A1628",
-                    color: "#FFFFFF",
-                    fontSize: "14px",
-                    fontWeight: 600,
-                    padding: "12px 20px",
-                    borderRadius: "6px",
-                    textDecoration: "none",
-                    transition: "background-color 150ms ease",
-                  }}
-                  className="report-btn"
-                >
-                  <Download size={16} />
-                  <span>{labels.download}</span>
-                </a>
+
+                {isUnlocked ? (
+                  <a
+                    href={report.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "8px",
+                      width: "100%",
+                      backgroundColor: "#0A1628",
+                      color: "#FFFFFF",
+                      fontSize: "14px",
+                      fontWeight: 600,
+                      padding: "12px 20px",
+                      borderRadius: "6px",
+                      textDecoration: "none",
+                      transition: "background-color 150ms ease",
+                    }}
+                    className="report-btn"
+                  >
+                    <Download size={16} />
+                    <span>{labels.unlockedDownload}</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const input = document.getElementById("report-subscription-email") as HTMLInputElement;
+                      if (input) input.focus();
+                    }}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "8px",
+                      width: "100%",
+                      backgroundColor: "#F1F5F9",
+                      color: "#64748B",
+                      fontSize: "14px",
+                      fontWeight: 600,
+                      padding: "12px 20px",
+                      borderRadius: "6px",
+                      border: "1px dashed #CBD5E1",
+                      cursor: "pointer",
+                      transition: "background-color 150ms ease",
+                    }}
+                  >
+                    <Lock size={15} />
+                    <span>{labels.lockedDownload}</span>
+                  </button>
+                )}
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="report-subscribe" style={{ marginTop: "56px", padding: "32px", backgroundColor: "#0A1628", borderRadius: "12px", display: "grid", gridTemplateColumns: "1fr minmax(360px, 0.8fr)", gap: "32px", alignItems: "center" }}>
-          <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-              <Mail size={18} color="#00C4A7" aria-hidden="true" />
-              <h3 style={{ color: "#FFFFFF", fontSize: "22px", fontWeight: 700, margin: 0 }}>{labels.subscribeTitle}</h3>
-            </div>
-            <p style={{ color: "#CBD5E1", fontSize: "14px", lineHeight: 1.7, margin: 0, maxWidth: "560px" }}>{labels.subscribeSubtitle}</p>
-          </div>
-          <form onSubmit={handleSubscribe} noValidate>
-            <label htmlFor="report-subscription-email" style={{ display: "block", color: "#E2E8F0", fontSize: "13px", fontWeight: 600, marginBottom: "8px" }}>{labels.emailLabel}</label>
-            <div style={{ display: "flex", gap: "10px" }} className="report-subscribe-form">
-              <input
-                id="report-subscription-email"
-                name="email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={event => { setEmail(event.target.value); if (subscriptionState !== "idle") setSubscriptionState("idle"); }}
-                placeholder={labels.emailPlaceholder}
-                aria-describedby="report-subscription-status"
-                style={{ flex: 1, minWidth: 0, backgroundColor: "#FFFFFF", color: "#0A1628", border: "1px solid #CBD5E1", borderRadius: "6px", padding: "12px 14px", fontSize: "14px" }}
-              />
-              <button
-                type="submit"
-                disabled={subscribeMutation.isPending}
-                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "8px", backgroundColor: "#00C4A7", color: "#0A1628", border: 0, borderRadius: "6px", padding: "12px 18px", minHeight: "46px", whiteSpace: "nowrap", fontSize: "14px", fontWeight: 700, cursor: subscribeMutation.isPending ? "wait" : "pointer" }}
-              >
-                {subscribeMutation.isPending ? <Loader2 size={16} className="spin-icon" aria-hidden="true" /> : null}
-                <span>{subscribeMutation.isPending ? labels.subscribing : labels.subscribeCta}</span>
-              </button>
-            </div>
-            <p id="report-subscription-status" role="status" aria-live="polite" style={{ minHeight: "22px", margin: "10px 0 0", color: subscriptionState === "error" ? "#FCA5A5" : "#99F6E4", fontSize: "13px", lineHeight: 1.5 }}>
-              {subscriptionState === "success" ? labels.success : null}
-              {subscriptionState === "already" ? labels.already : null}
-              {subscriptionState === "error" ? labels.error : null}
-            </p>
-          </form>
         </div>
       </div>
 
@@ -376,18 +445,6 @@ export default function IndustryReportsSection() {
         @media (prefers-reduced-motion: reduce) {
           .spin-icon { animation: none; }
           .report-card, .report-btn { transition: none !important; }
-        }
-        @media (max-width: 768px) {
-          .report-subscribe {
-            grid-template-columns: 1fr !important;
-            padding: 24px !important;
-          }
-          .report-subscribe-form {
-            flex-direction: column;
-          }
-          .report-subscribe-form button {
-            width: 100%;
-          }
         }
       `}</style>
     </section>

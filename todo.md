@@ -98,3 +98,9 @@
 - [x] Compile 5 whitepapers into PDFs and upload to storage
 - [x] Add all 5 whitepapers to IndustryReportsSection download area
 - [x] Verify frontend rendering, download links, and save checkpoint
+
+## Whitepaper Email Gate for Download
+
+- [ ] Design email verification state for unlocking PDF report downloads
+- [ ] Update IndustryReportsSection component so reports are locked until a valid business email is submitted
+- [ ] Verify unlock flow, email validation, and save checkpoint
