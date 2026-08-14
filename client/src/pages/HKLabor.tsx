@@ -1,749 +1,682 @@
-/*
- * HK Labor Services Page — Neo-Singularity Holdings Limited
- * =========================================================
- * Spec: Swiss Modernism 2.0 + Professional Enterprise
- * Layout: Asymmetric hero, Bento grid, professional typography
- * No AI slop: Concrete language, professional accent tones
- */
-
+import React, { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { trpc } from "@/lib/trpc";
+import { formatDate } from "@/lib/utils";
+import { FileText, Download, ArrowRight, CheckCircle2, ShieldCheck, Users, Briefcase, FileCheck, Building2, ChevronRight } from "lucide-react";
+import { FINDGETFAST_PRACTICE_NOTICE } from "@/lib/findGetFast";
+import { Link } from "wouter";
 
 export default function HKLabor() {
   const { lang } = useLanguage();
+  const currentLang = ["zh-TW", "zh-CN", "en"].includes(lang) ? lang : "zh-TW";
+  const { data: allNews, isLoading: newsLoading } = trpc.news.list.useQuery();
 
-  // Content translations
+  // Filter news related to labor services
+  const laborNews = (allNews ?? []).filter(item => {
+    const cat = item.categoryZhTW;
+    return cat.includes("勞工") || cat.includes("輸入勞工") || cat.includes("補充勞工");
+  }).slice(0, 3);
+
   const content = {
     "zh-TW": {
-      eyebrow: "香港勞工服務",
-      heroTitle: "香港人力資源管理的專家夥伴",
-      heroDesc:
-        "從僱傭合約起草、薪酬福利設計，到員工關係管理與勞工爭議解決，我們提供全方位的香港勞工諮詢服務，幫助您的企業在複雜的香港勞動法規中穩健運營。",
-      cta1: "立即諮詢",
-      cta2: "了解服務",
-      servicesTitle: "核心服務",
-      servicesDesc: "涵蓋香港勞工管理的全生命週期",
+      badge: "搵得迅勞務 · 專業勞務品牌",
+      heroTitle: "全方位香港勞務與輸入勞工解決方案",
+      heroDesc: "「搵得迅勞務」是新奇點控股旗下的專業勞務服務品牌。我們專注於香港補充勞工優化計劃申請、人才招聘配對、僱主合規審查、到港後生活與工作安頓，以及續期與轉換管理，為企業打造快速、合規、省心的人力資源後盾。",
+      ctaPrimary: "立即諮詢勞務方案",
+      ctaSecondary: "下載勞工白皮書",
+      servicesBadge: "核心業務範疇",
+      servicesTitle: "從計劃申請到合規管理，一站式專業交付",
+      servicesDesc: "針對香港企業面臨的人手短缺與法規挑戰，提供精準、高效的落地服務。",
       services: [
         {
-          title: "僱傭合約與政策制定",
-          desc: "根據《僱傭條例》起草合法合規的僱傭合約、員工手冊與內部政策，保護企業與員工權益。",
+          title: "輸入勞工計劃申請支援",
+          desc: "全面跟進補充勞工優化計劃（ESS）及各專項人才計劃的申請流程、職位空缺解說、勞工處招聘程序與審批對接。",
+          icon: FileCheck,
         },
         {
-          title: "薪酬福利設計",
-          desc: "設計具競爭力的薪酬結構、績效獎勵方案與福利計畫，提升員工滿意度與企業競爭力。",
+          title: "跨境人才招聘與嚴格配對",
+          desc: "憑藉強大的內地與海外勞動力資源網絡，按照企業崗位要求進行精準資格審查、面試甄選與背景核實。",
+          icon: Users,
         },
         {
-          title: "員工關係管理",
-          desc: "協助處理員工紀律程序、離職管理、工傷賠償與勞工爭議調解，最小化法律風險。",
+          title: "僱主合規與薪酬勞動審查",
+          desc: "確保輸入勞工薪酬符合香港法定工資水平，並严格遵守《僱傭條例》與強積金（MPF）等各項法定要求。",
+          icon: ShieldCheck,
         },
         {
-          title: "勞工法規合規",
-          desc: "持續監測香港勞工法規變化，確保企業政策與實踐始終符合最新法律要求。",
+          title: "到港後生活與工作安頓",
+          desc: "提供一條龍到港支援，包括交通接駁、簽證註冊、香港身份證辦理協助及合規住宿諮詢，讓員工安心上崗。",
+          icon: Building2,
         },
         {
-          title: "招聘與人才培養",
-          desc: "提供招聘流程優化、員工培訓計畫設計與職涯發展諮詢，建立高效人才隊伍。",
+          title: "勞資關係與合規續期管理",
+          desc: "協助企業處理日常勞資溝通、考勤與合約續期、工作簽證延期申請，降低合規與法律風險。",
+          icon: Briefcase,
         },
         {
-          title: "勞工爭議解決",
-          desc: "代表企業應對勞工索償、工業傷亡賠償與勞資糾紛，維護企業利益。",
+          title: "勞工爭議與危機調解",
+          desc: "由資深勞工法顧問領軍，為企業提供工傷補償、勞資糾紛的專業調解與危機應對策略。",
+          icon: CheckCircle2,
         },
       ],
-      benefitsTitle: "為什麼選擇我們",
-      benefits: [
+      advantagesBadge: "品牌優勢",
+      advantagesTitle: "為什麼香港企業信賴「搵得迅勞務」",
+      advantages: [
         {
-          title: "深厚的香港勞工法律專業",
-          desc: "團隊擁有 15+ 年香港勞工法律與人力資源管理經驗，熟悉《僱傭條例》《工業傷亡補償條例》等核心法律。",
+          title: "100% 緊貼勞工處與政策動向",
+          desc: "團隊隨時掌握最新補充勞工優化計劃及各行業輸入法規，確保申報文件一次到位，減少審批延誤。",
         },
         {
-          title: "本地化的實踐經驗",
-          desc: "服務超過 200+ 香港企業，涵蓋各行各業，深刻理解香港商業環境與勞工關係特殊性。",
+          title: "嚴謹的合規風控體系",
+          desc: "堅守香港法例底線，杜絕違規用工與超時工作隱患，保障僱主品牌聲譽與企業合法權益。",
         },
         {
-          title: "前瞻性的風險預防",
-          desc: "主動識別潛在法律風險，提供預防性建議，幫助企業避免代價高昂的勞工爭議。",
+          title: "高效的配對與交付速度",
+          desc: "依託龐大且經過驗證的人才儲備池，將傳統數月的招聘與審批週期大幅縮短。",
         },
         {
-          title: "靈活的服務模式",
-          desc: "提供一次性諮詢、長期顧問服務或混合模式，根據企業規模與需求靈活調整。",
-        },
-      ],
-      caseStudiesTitle: "成功案例",
-      caseStudies: [
-        {
-          title: "跨國科技公司的薪酬結構優化",
-          desc: "幫助一家 500+ 員工的跨國科技公司重新設計薪酬結構與績效評估制度，提升員工滿意度 35%，降低離職率 20%。",
-        },
-        {
-          title: "製造業企業的勞工爭議解決",
-          desc: "成功代表一家製造業企業應對集體勞工索償案件，通過協商與調解，將賠償金額降低 40%，維護企業聲譽。",
-        },
-        {
-          title: "初創公司的人力資源體系建立",
-          desc: "為一家快速成長的初創公司從零建立完整的人力資源體系，包括僱傭合約、員工手冊、薪酬制度與績效管理，支撐公司從 50 人擴展至 200 人。",
+          title: "全週期無憂跟進",
+          desc: "從審批前的職位申報到上崗後的長期續期管理，均有專屬顧問團隊一對一跟進。",
         },
       ],
-      faqTitle: "常見問題",
-      faqs: [
+      casesBadge: "實務應用架構",
+      casesTitle: "企業服務實務框架與標準流程",
+      challengeLabel: "企業面臨挑戰",
+      solutionLabel: "勞務解決方案",
+      deliveryLabel: "標準交付重點",
+      casesDesc: `我們嚴格遵循香港勞工處與相關法規，為企業提供標準化、高透明度的專業勞務對接流程。${FINDGETFAST_PRACTICE_NOTICE}`,
+      cases: [
         {
-          q: "香港的最低工資是多少？",
-          a: "香港法定最低工資由政府定期調整。截至 2026 年，法定最低工資為每小時 HK$40.3。詳情請查閱勞工處官方網站或聯絡我們。",
+          sector: "餐飲零售業實務框架",
+          challenge: "前線服務與廚房幫工長期嚴重短缺，傳統本地招聘流失率高，影響分店擴展速度。",
+          solution: "透過補充勞工優化計劃申報合規職位，並於內地指定基地進行第一輪嚴格過濾與技能實測。",
+          result: "標準交付重點：完成招聘與批核對接，建立到港後上崗及持續跟進流程。", 
         },
         {
-          q: "僱主需要為員工繳納強制性公積金嗎？",
-          a: "是的。根據《強制性公積金計劃條例》，僱主必須為符合條件的員工（18-65 歲）繳納強積金，比例為員工薪酬的 5%。",
-        },
-        {
-          q: "員工病假期間僱主需要支付薪酬嗎？",
-          a: "根據《僱傭條例》，員工每年享有 4 天有薪病假。超過 4 天的病假通常無薪，但可根據僱傭合約另行約定。",
-        },
-        {
-          q: "如何合法解僱員工？",
-          a: "解僱必須遵循正當程序，包括書面警告、聽證會與適當的通知期。不當解僱可能導致高額賠償。建議諮詢專業人士。",
+          sector: "建造與工程業實務框架",
+          challenge: "技術工程及大型項目面臨嚴苛工期壓力，本地專業技工嚴重不足。",
+          solution: "對接合資格工程專項輸入方案，處理從勞工處申請、工作簽證到集體接送與住宿指引的全套手續。",
+          result: "標準交付重點：建立申請、簽證、接送與住宿指引的完整作業流程，並對照法定要求進行審查。", 
         },
       ],
-      ctaTitle: "準備好優化您的人力資源管理了嗎？",
-      ctaDesc: "聯絡我們的香港勞工專家，為您的企業量身定制人力資源解決方案。",
-      contactBtn: "立即聯絡",
+      newsBadge: "行業動態",
+      newsTitle: "勞工服務與政策最新動態",
+      newsDesc: "洞悉香港勞工市場與輸入計劃的政策變革，掌握最新合規要點。",
+      readMore: "閱讀全文",
+      viewAllNews: "查看全部新聞",
+      reportBadge: "專業智庫",
+      reportTitle: "下載搵得迅勞務深度白皮書",
+      reportDesc: "深入解讀最新補充勞工計劃實務與企業合規指引，助您搶佔人力先機。",
+      downloadBtn: "下載 PDF 白皮書",
+      reportPages: "5 頁",
+      reportSize: "155 KB",
+      ctaTitle: "準備好為您的企業解決人手缺口了嗎？",
+      ctaDesc: "立即聯繫「搵得迅勞務」專屬顧問，取得針對您行業的勞務配置方案。",
+      ctaBtn: "聯絡我們的專家團隊",
     },
     "zh-CN": {
-      eyebrow: "香港劳工服务",
-      heroTitle: "香港人力资源管理的专家伙伴",
-      heroDesc:
-        "从雇佣合约起草、薪酬福利设计，到员工关系管理与劳工争议解决，我们提供全方位的香港劳工咨询服务，帮助您的企业在复杂的香港劳动法规中稳健运营。",
-      cta1: "立即咨询",
-      cta2: "了解服务",
-      servicesTitle: "核心服务",
-      servicesDesc: "涵盖香港劳工管理的全生命周期",
+      badge: "搵得迅劳务 · 专业劳务品牌",
+      heroTitle: "全方位香港劳务与输入劳工解决方案",
+      heroDesc: "「搵得迅劳务」是新奇点控股旗下的专业劳务服务品牌。我们专注于香港补充劳工优化计划申请、人才招聘配对、雇主合规审查、到港后生活与工作安顿，以及续期与转换管理，为企业打造快速、合规、省心的人力资源后盾。",
+      ctaPrimary: "立即咨询劳务方案",
+      ctaSecondary: "下载劳工白皮书",
+      servicesBadge: "核心业务范畴",
+      servicesTitle: "从计划申请到合规管理，一站式专业交付",
+      servicesDesc: "针对香港企业面临的人手短缺与法规挑战，提供精准、高效的落地服务。",
       services: [
         {
-          title: "雇佣合约与政策制定",
-          desc: "根据《雇佣条例》起草合法合规的雇佣合约、员工手册与内部政策，保护企业与员工权益。",
+          title: "输入劳工计划申请支持",
+          desc: "全面跟进补充劳工优化计划（ESS）及各专项人才计划的申请流程、职位空缺解说、劳工处招聘程序与审批对接。",
+          icon: FileCheck,
         },
         {
-          title: "薪酬福利设计",
-          desc: "设计具竞争力的薪酬结构、绩效奖励方案与福利计划，提升员工满意度与企业竞争力。",
+          title: "跨境人才招聘与严格配对",
+          desc: "凭借强大的内地与海外劳动力资源网络，按照企业岗位要求进行精准资格审查、面试甄选与背景核实。",
+          icon: Users,
         },
         {
-          title: "员工关系管理",
-          desc: "协助处理员工纪律程序、离职管理、工伤赔偿与劳工争议调解，最小化法律风险。",
+          title: "雇主合规与薪酬劳动审查",
+          desc: "确保输入劳工薪酬符合香港法定工资水平，并严格遵守《雇佣条例》与强积金（MPF）等各项法定要求。",
+          icon: ShieldCheck,
         },
         {
-          title: "劳工法规合规",
-          desc: "持续监测香港劳工法规变化，确保企业政策与实践始终符合最新法律要求。",
+          title: "到港后生活与工作安顿",
+          desc: "提供一条龙到港支持，包括交通接驳、签证注册、香港身份证办理协助及合规住宿咨询，让员工安心上岗。",
+          icon: Building2,
         },
         {
-          title: "招聘与人才培养",
-          desc: "提供招聘流程优化、员工培训计划设计与职涯发展咨询，建立高效人才队伍。",
+          title: "劳资关系与合规续期管理",
+          desc: "协助企业处理日常劳资沟通、考勤与合约续期、工作签证延期申请，降低合规与法律风险。",
+          icon: Briefcase,
         },
         {
-          title: "劳工争议解决",
-          desc: "代表企业应对劳工索赔、工业伤亡赔偿与劳资纠纷，维护企业利益。",
+          title: "劳工争议与危机调解",
+          desc: "由资深劳工法顾问领军，为企业提供工伤赔偿、劳资纠纷的专业调解与危机应对策略。",
+          icon: CheckCircle2,
         },
       ],
-      benefitsTitle: "为什么选择我们",
-      benefits: [
+      advantagesBadge: "品牌优势",
+      advantagesTitle: "为什么香港企业信赖「搵得迅劳务」",
+      advantages: [
         {
-          title: "深厚的香港劳工法律专业",
-          desc: "团队拥有 15+ 年香港劳工法律与人力资源管理经验，熟悉《雇佣条例》《工业伤亡补偿条例》等核心法律。",
+          title: "100% 紧贴劳工处与政策动向",
+          desc: "团队随时掌握最新补充劳工优化计划及各行业输入法规，确保申报文件一次到位，减少审批延误。",
         },
         {
-          title: "本地化的实践经验",
-          desc: "服务超过 200+ 香港企业，涵盖各行各业，深刻理解香港商业环境与劳工关系特殊性。",
+          title: "严谨的合规风控体系",
+          desc: "坚守香港法例底线，杜绝违规用工与超时工作隐患，保障雇主品牌声誉与企业合法权益。",
         },
         {
-          title: "前瞻性的风险预防",
-          desc: "主动识别潜在法律风险，提供预防性建议，帮助企业避免代价高昂的劳工争议。",
+          title: "高效的配对与交付速度",
+          desc: "依托庞大且经过验证的人才储备池，将传统数月的招聘与审批周期大幅缩短。",
         },
         {
-          title: "灵活的服务模式",
-          desc: "提供一次性咨询、长期顾问服务或混合模式，根据企业规模与需求灵活调整。",
+          title: "全周期无忧跟进",
+          desc: "从审批前的职位申报到上岗后的长期续期管理，均有专属顾问团队一对一跟进。",
+      },
+      ],
+      casesBadge: "实务应用架构",
+      casesTitle: "企业服务实务框架与标准流程",
+      challengeLabel: "企业面临挑战",
+      solutionLabel: "劳务解决方案",
+      deliveryLabel: "标准交付重点",
+      casesDesc: "我们严格遵循香港劳工处与相关法规，为企业提供标准化、高透明度的专业劳务对接流程。以下为可编辑的行业服务框架示例，不代表特定客户见证或承诺的实际成果。",
+      cases: [
+        {
+          sector: "餐饮零售业实务框架",
+          challenge: "前线服务与厨房帮工长期严重短缺，传统本地招聘流失率高，影响分店扩展速度。",
+          solution: "透过补充劳工优化计划申报合规职位，并于内地指定基地进行第一轮严格过滤与技能实测。",
+          result: "标准交付重点：完成招聘与批核对接，建立到港后上岗及持续跟进流程。", 
+        },
+        {
+          sector: "建造与工程业实务框架",
+          challenge: "技术工程及大型项目面临严苛工期压力，本地专业技工严重不足。",
+          solution: "对接合资格工程专项输入方案，处理从劳工处申请、工作签证到集体接送与住宿指引的全套手续。",
+          result: "标准交付重点：建立申请、签证、接送与住宿指引的完整作业流程，并对照法定要求进行审查。", 
         },
       ],
-      caseStudiesTitle: "成功案例",
-      caseStudies: [
-        {
-          title: "跨国科技公司的薪酬结构优化",
-          desc: "帮助一家 500+ 员工的跨国科技公司重新设计薪酬结构与绩效评估制度，提升员工满意度 35%，降低离职率 20%。",
-        },
-        {
-          title: "制造业企业的劳工争议解决",
-          desc: "成功代表一家制造业企业应对集体劳工索赔案件，通过协商与调解，将赔偿金额降低 40%，维护企业声誉。",
-        },
-        {
-          title: "初创公司的人力资源体系建立",
-          desc: "为一家快速成长的初创公司从零建立完整的人力资源体系，包括雇佣合约、员工手册、薪酬制度与绩效管理，支撑公司从 50 人扩展至 200 人。",
-        },
-      ],
-      faqTitle: "常见问题",
-      faqs: [
-        {
-          q: "香港的最低工资是多少？",
-          a: "香港法定最低工资由政府定期调整。截至 2026 年，法定最低工资为每小时 HK$40.3。详情请查阅劳工处官方网站或联系我们。",
-        },
-        {
-          q: "雇主需要为员工缴纳强制性公积金吗？",
-          a: "是的。根据《强制性公积金计划条例》，雇主必须为符合条件的员工（18-65 岁）缴纳强积金，比例为员工薪酬的 5%。",
-        },
-        {
-          q: "员工病假期间雇主需要支付薪酬吗？",
-          a: "根据《雇佣条例》，员工每年享有 4 天有薪病假。超过 4 天的病假通常无薪，但可根据雇佣合约另行约定。",
-        },
-        {
-          q: "如何合法解雇员工？",
-          a: "解雇必须遵循正当程序，包括书面警告、听证会与适当的通知期。不当解雇可能导致高额赔偿。建议咨询专业人士。",
-        },
-      ],
-      ctaTitle: "准备好优化您的人力资源管理了吗？",
-      ctaDesc: "联系我们的香港劳工专家，为您的企业量身定制人力资源解决方案。",
-      contactBtn: "立即联系",
+      newsBadge: "行业动态",
+      newsTitle: "劳工服务与政策最新动态",
+      newsDesc: "洞悉香港劳工市场与输入计划的政策变革，掌握最新合规要点。",
+      readMore: "阅读全文",
+      viewAllNews: "查看全部新闻",
+      reportBadge: "专业智库",
+      reportTitle: "下载搵得迅劳务深度白皮书",
+      reportDesc: "深入解读最新补充劳工计划实务与企业合规指引，助您抢占人力先机。",
+      downloadBtn: "下载 PDF 白皮书",
+      reportPages: "5 页",
+      reportSize: "155 KB",
+      ctaTitle: "准备好为您的企业解决人手缺口了吗？",
+      ctaDesc: "立即联系「搵得迅劳务」专属顾问，取得针对您行业的劳务配置方案。",
+      ctaBtn: "联络我们的专家团队",
     },
     en: {
-      eyebrow: "HK Labor Services",
-      heroTitle: "Your Expert Partner in Hong Kong HR Management",
-      heroDesc:
-        "From employment contract drafting and compensation design to employee relations management and labor dispute resolution, we provide comprehensive Hong Kong labor consulting services to help your enterprise operate smoothly within complex labor regulations.",
-      cta1: "Consult Now",
-      cta2: "Learn More",
-      servicesTitle: "Core Services",
-      servicesDesc: "Covering the full lifecycle of Hong Kong labor management",
+      badge: "FindGetFast · Labor Services",
+      heroTitle: "Comprehensive Labor & Imported Worker Solutions in Hong Kong",
+      heroDesc: "\"FindGetFast\" is the specialized labor service brand under Neo-Singularity Holdings. We focus on Supplementary Labor Scheme applications, talent recruitment matching, employer compliance audits, post-arrival settlement, and renewal management to provide secure HR backing.",
+      ctaPrimary: "Consult Labor Solutions",
+      ctaSecondary: "Download Labor Whitepaper",
+      servicesBadge: "Core Services",
+      servicesTitle: "End-to-End Professional Delivery",
+      servicesDesc: "Addressing labor shortages and regulatory challenges for enterprises operating in Hong Kong.",
       services: [
         {
-          title: "Employment Contracts & Policy Development",
-          desc: "Draft legally compliant employment contracts, employee handbooks, and internal policies in accordance with the Employment Ordinance to protect both employer and employee interests.",
+          title: "Imported Labor Scheme Applications",
+          desc: "Full support for the Enhanced Supplementary Labor Scheme (ESS) and specialized talent scheme applications, vacancy filing, and Labour Department liaison.",
+          icon: FileCheck,
         },
         {
-          title: "Compensation & Benefits Design",
-          desc: "Design competitive compensation structures, performance incentive schemes, and benefits programs to enhance employee satisfaction and corporate competitiveness.",
+          title: "Cross-Border Talent Recruitment",
+          desc: "Leveraging extensive talent networks in Mainland China and overseas to perform rigorous qualification screening, interviews, and background checks.",
+          icon: Users,
         },
         {
-          title: "Employee Relations Management",
-          desc: "Assist with employee disciplinary procedures, exit management, workers' compensation claims, and labor dispute mediation to minimize legal risks.",
+          title: "Employer Compliance & Labor Audits",
+          desc: "Ensuring imported worker compensation aligns with statutory wage levels and fully complies with the Employment Ordinance and MPF.",
+          icon: ShieldCheck,
         },
         {
-          title: "Labor Law Compliance",
-          desc: "Monitor changes in Hong Kong labor regulations to ensure your policies and practices remain compliant with the latest legal requirements.",
+          title: "Post-Arrival Settlement Support",
+          desc: "One-stop arrival support including transport logistics, visa registration, HKID assistance, and compliant accommodation guidance.",
+          icon: Building2,
         },
         {
-          title: "Recruitment & Talent Development",
-          desc: "Optimize recruitment processes, design employee training programs, and provide career development consulting to build an efficient talent workforce.",
+          title: "Employee Relations & Renewal Management",
+          desc: "Assisting enterprises with daily labor relations, attendance tracking, contract renewals, and work visa extensions.",
+          icon: Briefcase,
         },
         {
-          title: "Labor Dispute Resolution",
-          desc: "Represent your enterprise in handling labor claims, workers' compensation disputes, and labor-management conflicts to protect your interests.",
+          title: "Labor Dispute & Crisis Mediation",
+          desc: "Led by senior labor law advisors, providing professional mediation and crisis management strategies for workplace claims.",
+          icon: CheckCircle2,
         },
       ],
-      benefitsTitle: "Why Choose Us",
-      benefits: [
+      advantagesBadge: "Brand Advantages",
+      advantagesTitle: "Why Hong Kong Enterprises Trust FindGetFast",
+      advantages: [
         {
-          title: "Deep Hong Kong Labor Law Expertise",
-          desc: "Our team brings 15+ years of experience in Hong Kong labor law and HR management, with deep knowledge of the Employment Ordinance, Employees' Compensation Ordinance, and other key regulations.",
+          title: "Aligned with Labour Department Policies",
+          desc: "Our team stays abreast of the latest supplementary labor schemes and sector regulations to ensure error-free filings.",
         },
         {
-          title: "Localized Practical Experience",
-          desc: "We have served 200+ Hong Kong enterprises across various industries, giving us deep insight into Hong Kong's unique business environment and labor relations.",
+          title: "Rigorous Compliance & Risk Control",
+          desc: "Strictly adhering to Hong Kong legislation to eliminate non-compliance risks and protect employer reputation.",
         },
         {
-          title: "Proactive Risk Prevention",
-          desc: "We identify potential legal risks and provide preventive advice to help your enterprise avoid costly labor disputes.",
+          title: "High Delivery Velocity",
+          desc: "Leveraging verified talent pools to significantly shorten traditional recruitment and approval cycles.",
         },
         {
-          title: "Flexible Service Models",
-          desc: "We offer one-time consultations, ongoing advisory services, or hybrid arrangements tailored to your enterprise's size and needs.",
+          title: "Full-Lifecycle Dedicated Support",
+          desc: "From pre-approval vacancy filings to post-arrival renewal management with dedicated advisory support.",
+      },
+      ],
+      casesBadge: "Practice Frameworks",
+      casesTitle: "Service Frameworks & Standard Workflows",
+      challengeLabel: "Enterprise challenge",
+      solutionLabel: "Labor solution",
+      deliveryLabel: "Standard delivery focus",
+      casesDesc: "We adhere strictly to Labour Department standards, delivering transparent and standardized professional workflows. These are editable practice-framework examples, not named client testimonials or guaranteed outcomes.",
+      cases: [
+        {
+          sector: "F&B & Retail Framework",
+          challenge: "Chronic shortages in frontline service and kitchen staff, with high local turnover impacting branch expansion.",
+          solution: "Filing compliant vacancies via the Supplementary Labor Scheme and conducting rigorous preliminary screening in Mainland China.",
+          result: "Standard delivery focus: complete recruitment and approval integration, then establish post-arrival onboarding and follow-up workflows.", 
+        },
+        {
+          sector: "Construction & Engineering Framework",
+          challenge: "Strict project timelines facing severe shortages of specialized technical workers locally.",
+          solution: "Connecting with qualified project import schemes, handling Labour Department applications, work visas, and group logistics.",
+          result: "Standard delivery focus: establish the application, visa, transport, and accommodation workflow with a documented compliance review.", 
         },
       ],
-      caseStudiesTitle: "Success Stories",
-      caseStudies: [
-        {
-          title: "Compensation Structure Optimization for a Multinational Tech Company",
-          desc: "Helped a 500+ employee multinational tech company redesign its compensation structure and performance evaluation system, increasing employee satisfaction by 35% and reducing turnover by 20%.",
-        },
-        {
-          title: "Labor Dispute Resolution for a Manufacturing Enterprise",
-          desc: "Successfully represented a manufacturing enterprise in a collective labor claim case, negotiating and mediating to reduce compensation liability by 40% while protecting the company's reputation.",
-        },
-        {
-          title: "HR System Establishment for a Fast-Growing Startup",
-          desc: "Built a complete HR system from scratch for a rapidly growing startup, including employment contracts, employee handbook, compensation system, and performance management, supporting company growth from 50 to 200 employees.",
-        },
-      ],
-      faqTitle: "Frequently Asked Questions",
-      faqs: [
-        {
-          q: "What is Hong Kong's minimum wage?",
-          a: "Hong Kong's statutory minimum wage is adjusted periodically by the government. As of 2026, the statutory minimum wage is HK$40.3 per hour. For the latest details, please visit the Labour Department website or contact us.",
-        },
-        {
-          q: "Must employers contribute to mandatory provident fund for employees?",
-          a: "Yes. Under the Mandatory Provident Fund Schemes Ordinance, employers must contribute to the MPF for eligible employees (aged 18-65) at 5% of their salary.",
-        },
-        {
-          q: "Must employers pay salary during employee sick leave?",
-          a: "Under the Employment Ordinance, employees are entitled to 4 paid sick days per year. Sick leave beyond 4 days is typically unpaid unless otherwise agreed in the employment contract.",
-        },
-        {
-          q: "How can an employer lawfully terminate an employee?",
-          a: "Termination must follow proper procedures, including written warnings, a hearing, and appropriate notice periods. Wrongful termination can result in significant compensation. We recommend consulting with a professional.",
-        },
-      ],
-      ctaTitle: "Ready to Optimize Your HR Management?",
-      ctaDesc: "Contact our Hong Kong labor experts to develop a customized HR solution for your enterprise.",
-      contactBtn: "Get in Touch",
+      newsBadge: "Industry News",
+      newsTitle: "Latest Labor Policy Updates",
+      newsDesc: "Stay ahead of regulatory shifts in Hong Kong's labor market and importation policies.",
+      readMore: "Read Article",
+      viewAllNews: "View All News",
+      reportBadge: "Think Tank",
+      reportTitle: "Download FindGetFast Labor Whitepaper",
+      reportDesc: "In-depth insights into supplementary labor scheme practices and enterprise compliance guidelines.",
+      downloadBtn: "Download PDF",
+      reportPages: "5 Pages",
+      reportSize: "155 KB",
+      ctaTitle: "Ready to solve your enterprise labor shortage?",
+      ctaDesc: "Contact our dedicated FindGetFast advisors for a tailored labor deployment strategy.",
+      ctaBtn: "Contact Our Expert Team",
     },
-  }[lang];
+  }[currentLang];
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        backgroundColor: "#F8FAFC",
-        fontFamily: '"Geist", "Noto Sans SC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif',
-      }}
-    >
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Header />
-
-      {/* Hero Section */}
-      <section style={{ backgroundColor: "#FFFFFF", padding: "80px 0" }}>
-        <div className="ns-container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "80px",
-              alignItems: "center",
-            }}
-          >
-            {/* Left: Text */}
-            <div>
-              <div
-                style={{
-                  fontSize: "14px",
-                  fontWeight: 600,
-                  letterSpacing: "0.05em",
-                  color: "#00C4A7",
-                  marginBottom: "16px",
-                  textTransform: "uppercase",
-                }}
-              >
-                {content.eyebrow}
-              </div>
-              <h1
-                style={{
-                  fontSize: "48px",
-                  fontWeight: 700,
-                  color: "#0A1628",
-                  marginBottom: "24px",
-                  lineHeight: 1.2,
-                  fontFamily: "Geist, -apple-system, sans-serif",
-                }}
-              >
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section style={{ backgroundColor: "#0A1628", padding: "80px 0 96px", color: "#FFFFFF", position: "relative", overflow: "hidden" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px", position: "relative", zIndex: 10 }}>
+            <div style={{ maxWidth: "760px" }}>
+              <span className="ns-badge ns-badge-dot" style={{ backgroundColor: "rgba(0,196,167,0.15)", color: "#00C4A7", border: "1px solid rgba(0,196,167,0.3)", marginBottom: "20px", display: "inline-block" }}>
+                {content.badge}
+              </span>
+              <h1 style={{ fontSize: "clamp(32px, 4vw, 52px)", fontWeight: 800, lineHeight: 1.15, marginBottom: "24px", letterSpacing: "-0.02em" }}>
                 {content.heroTitle}
               </h1>
-              <p
-                style={{
-                  fontSize: "18px",
-                  color: "#475569",
-                  lineHeight: 1.6,
-                  marginBottom: "32px",
-                  maxWidth: "500px",
-                }}
-              >
+              <p style={{ fontSize: "17px", lineHeight: 1.7, color: "#CBD5E1", marginBottom: "36px" }}>
                 {content.heroDesc}
               </p>
-              <div style={{ display: "flex", gap: "16px" }}>
-                <button
-                  className="ns-btn-primary"
+              <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
+                <a
+                  href="#contact"
                   style={{
-                    padding: "12px 28px",
-                    fontSize: "15px",
+                    backgroundColor: "#00C4A7",
+                    color: "#0A1628",
+                    fontWeight: 700,
+                    padding: "14px 28px",
+                    borderRadius: "6px",
+                    textDecoration: "none",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    transition: "background-color 150ms ease",
+                  }}
+                  className="ns-hero-cta"
+                >
+                  <span>{content.ctaPrimary}</span>
+                  <ArrowRight size={18} />
+                </a>
+                <a
+                  href="#reports"
+                  style={{
+                    backgroundColor: "transparent",
+                    color: "#FFFFFF",
                     fontWeight: 600,
+                    padding: "14px 28px",
+                    borderRadius: "6px",
+                    border: "1px solid rgba(255,255,255,0.3)",
+                    textDecoration: "none",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                  }}
+                >
+                  <span>{content.ctaSecondary}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Core Services Bento Grid */}
+        <section style={{ padding: "96px 0", backgroundColor: "#F8FAFC" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+            <div style={{ textAlign: "center", marginBottom: "64px" }}>
+              <span className="ns-badge ns-badge-dot" style={{ marginBottom: "16px", display: "inline-block" }}>
+                {content.servicesBadge}
+              </span>
+              <h2 style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: 700, color: "#0A1628", marginBottom: "16px", letterSpacing: "-0.02em" }}>
+                {content.servicesTitle}
+              </h2>
+              <p style={{ fontSize: "16px", color: "#64748B", maxWidth: "640px", margin: "0 auto", lineHeight: 1.6 }}>
+                {content.servicesDesc}
+              </p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "24px" }} className="services-grid">
+              {content.services.map((service, index) => {
+                const IconComponent = service.icon;
+                return (
+                  <div
+                    key={index}
+                    style={{
+                      backgroundColor: "#FFFFFF",
+                      border: "1px solid #E2E8F0",
+                      borderRadius: "12px",
+                      padding: "36px 32px",
+                      display: "flex",
+                      flexDirection: "column",
+                      boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
+                      transition: "transform 200ms ease, box-shadow 200ms ease",
+                    }}
+                    className="service-card"
+                  >
+                    <div style={{ width: "48px", height: "48px", borderRadius: "8px", backgroundColor: "#E6FFFA", color: "#00C4A7", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "24px" }}>
+                      <IconComponent size={24} />
+                    </div>
+                    <h3 style={{ fontSize: "19px", fontWeight: 700, color: "#0A1628", marginBottom: "12px", lineHeight: 1.4 }}>
+                      {service.title}
+                    </h3>
+                    <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#475569", margin: 0 }}>
+                      {service.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Brand Advantages */}
+        <section style={{ padding: "96px 0", backgroundColor: "#FFFFFF", borderTop: "1px solid #E2E8F0", borderBottom: "1px solid #E2E8F0" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+            <div style={{ textAlign: "center", marginBottom: "64px" }}>
+              <span className="ns-badge ns-badge-dot" style={{ marginBottom: "16px", display: "inline-block" }}>
+                {content.advantagesBadge}
+              </span>
+              <h2 style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: 700, color: "#0A1628", letterSpacing: "-0.02em" }}>
+                {content.advantagesTitle}
+              </h2>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px" }} className="advantages-grid">
+              {content.advantages.map((adv, idx) => (
+                <div key={idx} style={{ display: "flex", gap: "20px", padding: "28px", backgroundColor: "#F8FAFC", borderRadius: "10px", border: "1px solid #E2E8F0" }}>
+                  <div style={{ flexShrink: 0, width: "36px", height: "36px", borderRadius: "50%", backgroundColor: "#0A1628", color: "#00C4A7", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: "15px" }}>
+                    0{idx + 1}
+                  </div>
+                  <div>
+                    <h3 style={{ fontSize: "18px", fontWeight: 700, color: "#0A1628", marginBottom: "8px" }}>{adv.title}</h3>
+                    <p style={{ fontSize: "14px", lineHeight: 1.7, color: "#475569", margin: 0 }}>{adv.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Practice Frameworks / Cases */}
+        <section style={{ padding: "96px 0", backgroundColor: "#F8FAFC" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+            <div style={{ textAlign: "center", marginBottom: "64px" }}>
+              <span className="ns-badge ns-badge-dot" style={{ marginBottom: "16px", display: "inline-block" }}>
+                {content.casesBadge}
+              </span>
+              <h2 style={{ fontSize: "clamp(28px, 3vw, 38px)", fontWeight: 700, color: "#0A1628", marginBottom: "16px", letterSpacing: "-0.02em" }}>
+                {content.casesTitle}
+              </h2>
+              <p style={{ fontSize: "16px", color: "#64748B", maxWidth: "640px", margin: "0 auto", lineHeight: 1.6 }}>
+                {content.casesDesc}
+              </p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "32px" }} className="cases-grid">
+              {content.cases.map((item, idx) => (
+                <div key={idx} style={{ backgroundColor: "#FFFFFF", borderRadius: "12px", border: "1px solid #E2E8F0", padding: "36px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <div>
+                    <span style={{ display: "inline-block", backgroundColor: "#E6FFFA", color: "#007A65", fontSize: "13px", fontWeight: 700, padding: "4px 12px", borderRadius: "4px", marginBottom: "16px" }}>
+                      {item.sector}
+                    </span>
+                    <div style={{ marginBottom: "16px" }}>
+                      <strong style={{ display: "block", color: "#0A1628", fontSize: "14px", marginBottom: "4px" }}>{content.challengeLabel}：</strong>
+                      <p style={{ color: "#475569", fontSize: "14px", lineHeight: 1.6, margin: 0 }}>{item.challenge}</p>
+                    </div>
+                    <div style={{ marginBottom: "16px" }}>
+                      <strong style={{ display: "block", color: "#0A1628", fontSize: "14px", marginBottom: "4px" }}>{content.solutionLabel}：</strong>
+                      <p style={{ color: "#475569", fontSize: "14px", lineHeight: 1.6, margin: 0 }}>{item.solution}</p>
+                    </div>
+                  </div>
+                  <div style={{ borderTop: "1px solid #F1F5F9", paddingTop: "16px", marginTop: "16px" }}>
+                    <strong style={{ display: "block", color: "#007A65", fontSize: "14px", marginBottom: "4px" }}>{content.deliveryLabel}：</strong>
+                    <p style={{ color: "#1E293B", fontSize: "14px", fontWeight: 600, lineHeight: 1.6, margin: 0 }}>{item.result}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Integrated Labor News Section */}
+        <section style={{ padding: "96px 0", backgroundColor: "#FFFFFF", borderTop: "1px solid #E2E8F0" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "48px", flexWrap: "wrap", gap: "20px" }}>
+              <div>
+                <span className="ns-badge ns-badge-dot" style={{ marginBottom: "16px", display: "inline-block" }}>
+                  {content.newsBadge}
+                </span>
+                <h2 style={{ fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 700, color: "#0A1628", margin: 0 }}>
+                  {content.newsTitle}
+                </h2>
+              </div>
+              <Link href="/#news" style={{ color: "#00C4A7", fontWeight: 600, fontSize: "15px", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <span>{content.viewAllNews}</span>
+                <ChevronRight size={16} />
+              </Link>
+            </div>
+
+            {newsLoading ? (
+              <div style={{ textAlign: "center", padding: "40px", color: "#64748B" }}>載入中...</div>
+            ) : laborNews.length === 0 ? (
+              <div style={{ textAlign: "center", padding: "40px", color: "#64748B" }}>暫無相關勞工新聞</div>
+            ) : (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "24px" }} className="news-grid">
+                {laborNews.map((newsItem) => {
+                  const title = currentLang === "zh-CN" ? newsItem.titleZhCN : currentLang === "en" ? newsItem.titleEn : newsItem.titleZhTW;
+                  const desc = currentLang === "zh-CN" ? newsItem.descriptionZhCN : currentLang === "en" ? newsItem.descriptionEn : newsItem.descriptionZhTW;
+                  const category = currentLang === "zh-CN" ? newsItem.categoryZhCN : currentLang === "en" ? newsItem.categoryEn : newsItem.categoryZhTW;
+
+                  return (
+                    <Link
+                      key={newsItem.id}
+                      href={`/news/${newsItem.id}`}
+                      style={{
+                        backgroundColor: "#F8FAFC",
+                        border: "1px solid #E2E8F0",
+                        borderRadius: "10px",
+                        padding: "24px",
+                        display: "flex",
+                        flexDirection: "column",
+                        justifyContent: "space-between",
+                        textDecoration: "none",
+                        transition: "transform 150ms ease, box-shadow 150ms ease",
+                      }}
+                      className="news-card"
+                    >
+                      <div>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "12px" }}>
+                          <span style={{ backgroundColor: "#E6FFFA", color: "#007A65", fontSize: "12px", fontWeight: 600, padding: "2px 8px", borderRadius: "4px" }}>
+                            {category}
+                          </span>
+                          <span style={{ fontSize: "12px", color: "#94A3B8" }}>{formatDate(newsItem.publishedAt, currentLang)}</span>
+                        </div>
+                        <h3 style={{ fontSize: "17px", fontWeight: 700, color: "#0A1628", marginBottom: "10px", lineHeight: 1.4, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                          {title}
+                        </h3>
+                        <p style={{ fontSize: "13px", color: "#64748B", lineHeight: 1.6, margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                          {desc}
+                        </p>
+                      </div>
+                      <div style={{ marginTop: "20px", display: "inline-flex", alignItems: "center", gap: "6px", color: "#0A1628", fontSize: "13px", fontWeight: 700 }}>
+                        <span>{content.readMore}</span>
+                        <ArrowRight size={14} />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Integrated Labor Whitepaper Download */}
+        <section id="reports" style={{ padding: "96px 0", backgroundColor: "#F8FAFC", borderTop: "1px solid #E2E8F0" }}>
+          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px" }}>
+            <div style={{ textAlign: "center", marginBottom: "56px" }}>
+              <span className="ns-badge ns-badge-dot" style={{ marginBottom: "16px", display: "inline-block" }}>
+                {content.reportBadge}
+              </span>
+              <h2 style={{ fontSize: "clamp(26px, 3vw, 36px)", fontWeight: 700, color: "#0A1628", marginBottom: "12px" }}>
+                {content.reportTitle}
+              </h2>
+              <p style={{ fontSize: "16px", color: "#64748B", maxWidth: "640px", margin: "0 auto", lineHeight: 1.6 }}>
+                {content.reportDesc}
+              </p>
+            </div>
+
+            <div style={{ maxWidth: "720px", margin: "0 auto", backgroundColor: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: "12px", padding: "40px", boxShadow: "0 4px 12px rgba(0,0,0,0.05)", display: "flex", flexDirection: "column", gap: "24px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px" }}>
+                <span style={{ backgroundColor: "#E6FFFA", color: "#007A65", fontSize: "13px", fontWeight: 600, padding: "4px 10px", borderRadius: "4px" }}>
+                  勞工服務專題白皮書
+                </span>
+                <span style={{ fontSize: "13px", color: "#94A3B8" }}>2026年6月 · {content.reportPages} · {content.reportSize}</span>
+              </div>
+              <h3 style={{ fontSize: "22px", fontWeight: 700, color: "#0A1628", margin: 0 }}>
+                香港勞工市場與輸入勞工計劃白皮書
+              </h3>
+              <p style={{ fontSize: "15px", lineHeight: 1.7, color: "#475569", margin: 0 }}>
+                深入分析最新補充勞工優化計劃、行業缺口與企業合規管理實務，助您順利對接香港人力資源。
+              </p>
+              <div>
+                <a
+                  href="/manus-storage/main_4a56c4f3.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "8px",
+                    width: "100%",
                     backgroundColor: "#0A1628",
                     color: "#FFFFFF",
-                    border: "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                    transition: "background-color 200ms ease",
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.backgroundColor = "#1E293B";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.backgroundColor = "#0A1628";
-                  }}
-                >
-                  {content.cta1}
-                </button>
-                <button
-                  style={{
-                    padding: "12px 28px",
                     fontSize: "15px",
                     fontWeight: 600,
-                    backgroundColor: "transparent",
-                    color: "#0A1628",
-                    border: "1px solid #0A1628",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                    transition: "all 200ms ease",
+                    padding: "14px 24px",
+                    borderRadius: "6px",
+                    textDecoration: "none",
                   }}
-                  onMouseEnter={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.backgroundColor = "#F8FAFC";
-                  }}
-                  onMouseLeave={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.backgroundColor = "transparent";
-                  }}
+                  className="report-btn"
                 >
-                  {content.cta2}
-                </button>
+                  <Download size={18} />
+                  <span>{content.downloadBtn}</span>
+                </a>
               </div>
             </div>
-
-            {/* Right: Visual */}
-            <div
-              style={{
-                height: "400px",
-                borderRadius: "8px",
-                overflow: "hidden",
-                backgroundImage: 'url(https://d2xsxph8kpxj0f.cloudfront.net/310519663691708226/Bva8ZLLvKxoeg9gk2fVBZR/hk-labor-hero-HkDs29Hy3RZavnQLRJL4Fj.webp)',
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
-              }}
-            />
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Services Section */}
-      <section style={{ backgroundColor: "#F8FAFC", padding: "80px 0" }}>
-        <div className="ns-container">
-          <div style={{ marginBottom: "60px", maxWidth: "600px" }}>
-            <div
-              style={{
-                fontSize: "14px",
-                fontWeight: 600,
-                letterSpacing: "0.05em",
-                color: "#00C4A7",
-                marginBottom: "12px",
-                textTransform: "uppercase",
-              }}
-            >
-              {lang === "zh-TW" || lang === "zh-CN" ? "服務" : "Services"}
-            </div>
-            <h2
-              style={{
-                fontSize: "40px",
-                fontWeight: 700,
-                color: "#0A1628",
-                marginBottom: "16px",
-                lineHeight: 1.2,
-                fontFamily: "Geist, -apple-system, sans-serif",
-              }}
-            >
-              {content.servicesTitle}
-            </h2>
-            <p
-              style={{
-                fontSize: "16px",
-                color: "#475569",
-                lineHeight: 1.6,
-              }}
-            >
-              {content.servicesDesc}
-            </p>
-          </div>
-
-          {/* 3-column grid */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {content.services.map((service, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #E2E8F0",
-                  borderRadius: "8px",
-                  padding: "28px",
-                  transition: "all 200ms ease",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.boxShadow = "0 8px 24px rgba(0,0,0,0.10)";
-                  el.style.transform = "translateY(-4px)";
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.boxShadow = "none";
-                  el.style.transform = "translateY(0)";
-                }}
-              >
-                <h3
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 600,
-                    color: "#0A1628",
-                    marginBottom: "12px",
-                    fontFamily: "Geist, -apple-system, sans-serif",
-                  }}
-                >
-                  {service.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: "#64748B",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {service.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section style={{ backgroundColor: "#FFFFFF", padding: "80px 0" }}>
-        <div className="ns-container">
-          <div style={{ marginBottom: "60px", maxWidth: "600px" }}>
-            <h2
-              style={{
-                fontSize: "40px",
-                fontWeight: 700,
-                color: "#0A1628",
-                marginBottom: "16px",
-                lineHeight: 1.2,
-                fontFamily: "Geist, -apple-system, sans-serif",
-              }}
-            >
-              {content.benefitsTitle}
-            </h2>
-          </div>
-
-          {/* 2-column benefits */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "48px",
-            }}
-          >
-            {content.benefits.map((benefit, idx) => (
-              <div key={idx}>
-                <h3
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 600,
-                    color: "#0A1628",
-                    marginBottom: "12px",
-                    fontFamily: "Geist, -apple-system, sans-serif",
-                  }}
-                >
-                  {benefit.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "#64748B",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {benefit.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Case Studies Section */}
-      <section style={{ backgroundColor: "#F8FAFC", padding: "80px 0" }}>
-        <div className="ns-container">
-          <div style={{ marginBottom: "60px", maxWidth: "600px" }}>
-            <h2
-              style={{
-                fontSize: "40px",
-                fontWeight: 700,
-                color: "#0A1628",
-                marginBottom: "16px",
-                lineHeight: 1.2,
-                fontFamily: "Geist, -apple-system, sans-serif",
-              }}
-            >
-              {content.caseStudiesTitle}
-            </h2>
-          </div>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {content.caseStudies.map((cs, idx) => (
-              <div
-                key={idx}
-                style={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #E2E8F0",
-                  borderRadius: "8px",
-                  padding: "28px",
-                }}
-              >
-                <h3
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 600,
-                    color: "#0A1628",
-                    marginBottom: "12px",
-                    fontFamily: "Geist, -apple-system, sans-serif",
-                  }}
-                >
-                  {cs.title}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "14px",
-                    color: "#64748B",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {cs.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section style={{ backgroundColor: "#FFFFFF", padding: "80px 0" }}>
-        <div className="ns-container">
-          <div style={{ marginBottom: "60px", maxWidth: "600px" }}>
-            <h2
-              style={{
-                fontSize: "40px",
-                fontWeight: 700,
-                color: "#0A1628",
-                marginBottom: "16px",
-                lineHeight: 1.2,
-                fontFamily: "Geist, -apple-system, sans-serif",
-              }}
-            >
-              {content.faqTitle}
-            </h2>
-          </div>
-
-          <div style={{ maxWidth: "800px" }}>
-            {content.faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                style={{
-                  marginBottom: "32px",
-                  paddingBottom: "32px",
-                  borderBottom: idx < content.faqs.length - 1 ? "1px solid #E2E8F0" : "none",
-                }}
-              >
-                <h3
-                  style={{
-                    fontSize: "16px",
-                    fontWeight: 600,
-                    color: "#0A1628",
-                    marginBottom: "12px",
-                    fontFamily: "Geist, -apple-system, sans-serif",
-                  }}
-                >
-                  {faq.q}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "#64748B",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {faq.a}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section style={{ backgroundColor: "#F8FAFC", padding: "80px 0" }}>
-        <div className="ns-container">
-          <div
-            style={{
-              textAlign: "center",
-              maxWidth: "600px",
-              margin: "0 auto",
-            }}
-          >
-            <h2
-              style={{
-                fontSize: "40px",
-                fontWeight: 700,
-                color: "#0A1628",
-                marginBottom: "20px",
-                lineHeight: 1.2,
-                fontFamily: "Geist, -apple-system, sans-serif",
-              }}
-            >
+        {/* Call to Action */}
+        <section id="contact" style={{ padding: "96px 0", backgroundColor: "#0A1628", color: "#FFFFFF", textAlign: "center" }}>
+          <div style={{ maxWidth: "800px", margin: "0 auto", padding: "0 24px" }}>
+            <h2 style={{ fontSize: "clamp(28px, 3vw, 40px)", fontWeight: 700, marginBottom: "16px", letterSpacing: "-0.02em" }}>
               {content.ctaTitle}
             </h2>
-            <p
-              style={{
-                fontSize: "16px",
-                color: "#475569",
-                lineHeight: 1.6,
-                marginBottom: "32px",
-              }}
-            >
+            <p style={{ fontSize: "17px", color: "#CBD5E1", lineHeight: 1.6, marginBottom: "36px" }}>
               {content.ctaDesc}
             </p>
-            <button
+            <a
+              href="/#contact"
               style={{
-                padding: "14px 32px",
-                fontSize: "15px",
-                fontWeight: 600,
-                backgroundColor: "#0A1628",
-                color: "#FFFFFF",
-                border: "none",
-                borderRadius: "4px",
-                cursor: "pointer",
-                transition: "background-color 200ms ease",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "#1E293B";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "#0A1628";
+                backgroundColor: "#00C4A7",
+                color: "#0A1628",
+                fontWeight: 700,
+                padding: "16px 36px",
+                borderRadius: "6px",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+                fontSize: "16px",
               }}
             >
-              {content.contactBtn}
-            </button>
+              <span>{content.ctaBtn}</span>
+              <ArrowRight size={18} />
+            </a>
           </div>
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
 
       <style>{`
-        @media (max-width: 767px) {
-          .hk-labor-hero {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
+        @media (max-width: 1024px) {
+          .services-grid, .news-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
           }
+          .advantages-grid, .cases-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .services-grid, .news-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+        .service-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 10px 25px -5px rgba(10, 22, 40, 0.08) !important;
+          border-color: #CBD5E1 !important;
+        }
+        .news-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+          border-color: #CBD5E1 !important;
+        }
+        .report-btn:hover {
+          background-color: #1E293B !important;
+        }
+        .ns-hero-cta:hover {
+          background-color: #00A389 !important;
         }
       `}</style>
     </div>

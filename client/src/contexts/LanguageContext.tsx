@@ -129,9 +129,9 @@ const translations: Record<Lang, Translations> = {
         {
           id: "labor",
           icon: "Users",
-          title: "香港勞工服務",
+          title: "搵得迅勞務",
           description:
-            "外勞輸入計劃申請、內地人才招聘、勞工合規——專業處理香港勞工事務，助您解決人力資源難題。",
+            "輸入勞工計劃申請、跨境人才招聘、僱主合規——搵得迅勞務專業處理香港勞工事務，助您快速解決人力資源難題。",
         },
       ],
     },
@@ -185,7 +185,7 @@ const translations: Record<Lang, Translations> = {
             { label: "跨境服務", href: "#services" },
             { label: "管理諮詢", href: "#services" },
             { label: "科技與數位", href: "#services" },
-            { label: "香港勞工服務", href: "/services/hk-labor" },
+            { label: "搵得迅勞務", href: "/services/hk-labor" },
           ],
         },
         {
@@ -271,9 +271,9 @@ const translations: Record<Lang, Translations> = {
         {
           id: "labor",
           icon: "Users",
-          title: "香港劳工服务",
+          title: "搵得迅劳务",
           description:
-            "外劳输入计划申请、内地人才招聘、劳工合规——专业处理香港劳工事务，助您解决人力资源难题。",
+            "输入劳工计划申请、跨境人才招聘、雇主合规——搵得迅劳务专业处理香港劳工事务，助您快速解决人力资源难题。",
         },
       ],
     },
@@ -327,7 +327,7 @@ const translations: Record<Lang, Translations> = {
             { label: "跨境服务", href: "#services" },
             { label: "管理咨询", href: "#services" },
             { label: "科技与数字", href: "#services" },
-            { label: "香港劳工服务", href: "/services/hk-labor" },
+            { label: "搵得迅劳务", href: "/services/hk-labor" },
           ],
         },
         {
@@ -414,9 +414,9 @@ const translations: Record<Lang, Translations> = {
         {
           id: "labor",
           icon: "Users",
-          title: "Hong Kong Labor Services",
+          title: "FindGetFast Labor Services",
           description:
-            "Foreign worker import scheme, mainland talent recruitment, labor compliance — expert handling of HK labor affairs to solve your workforce challenges.",
+            "Imported worker scheme applications, cross-border talent recruitment, and employer compliance — professional support from FindGetFast.",
         },
       ],
     },
@@ -471,7 +471,7 @@ const translations: Record<Lang, Translations> = {
             { label: "Cross-Border Services", href: "#services" },
             { label: "Management Consulting", href: "#services" },
             { label: "Technology & Digital", href: "#services" },
-            { label: "HK Labor Services", href: "/services/hk-labor" },
+            { label: "FindGetFast Labor Services", href: "/services/hk-labor" },
           ],
         },
         {
