@@ -2,10 +2,10 @@
  * Industry Reports Section — Neo-Singularity Holdings Limited
  * =========================================================
  * Displays downloadable professional PDF reports generated with Typst.
- * Requires server-validated email subscription and uses backend report IDs.
+ * Requires server-validated email subscription and features refined unlock success animations.
  */
 
-import { FileText, Download, Mail, Loader2, Lock, Unlock, CheckCircle2, AlertCircle } from "lucide-react";
+import { FileText, Download, Mail, Loader2, Lock, Unlock, CheckCircle2, AlertCircle, Sparkles } from "lucide-react";
 import { useState, useEffect, type FormEvent } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trpc } from "@/lib/trpc";
@@ -156,6 +156,7 @@ export default function IndustryReportsSection() {
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [subscriptionState, setSubscriptionState] = useState<"idle" | "success" | "already" | "error">("idle");
+  const [animateSuccess, setAnimateSuccess] = useState(false);
   const subscribeMutation = trpc.newsletter.subscribe.useMutation();
 
   useEffect(() => {
@@ -185,6 +186,7 @@ export default function IndustryReportsSection() {
       }
       setIsUnlocked(true);
       setSubscriptionState(result.alreadySubscribed ? "already" : "success");
+      setAnimateSuccess(true);
     } catch {
       setSubscriptionState("error");
     }
@@ -196,13 +198,14 @@ export default function IndustryReportsSection() {
       title: "行業研究報告與下載專區",
       subtitle: "請先輸入您的商務電子郵件以驗證並透過後端代理安全解鎖下載全部專業行業白皮書。",
       gateTitle: "輸入電郵解鎖全部白皮書下載",
-      gateSubtitle: "通過後端授權驗證後即可安全下載全套 6 頁深度行業研究報告。",
+      gateSubtitle: "通過後端授權驗證後即可安全下載全套 6 份深度行業研究報告。",
       emailLabel: "商務電子郵件",
       emailPlaceholder: "name@company.com",
       unlockCta: "立即驗證解鎖",
       unlocking: "後端授權驗證中...",
-      unlockedNotice: "驗證成功！下方所有白皮書已解鎖，透過安全代理下載。",
-      alreadyNotice: "此電郵已完成登記，下方白皮書已透過安全代理為您解鎖。",
+      unlockedTitle: "白皮書專區已成功解鎖！",
+      unlockedNotice: "感謝您的訂閱與支持。全套 6 份專業行業白皮書已為您完整解鎖，您可以直接點擊下方按鈕進行安全下載。",
+      alreadyNotice: "歡迎回來！此電郵先前已完成登記，下方白皮書已為您直接解鎖。",
       errorNotice: "請輸入有效的電子郵件地址後再試。",
       lockedDownload: "輸入電郵解鎖下載",
       unlockedDownload: "安全下載 PDF 報告",
@@ -219,8 +222,9 @@ export default function IndustryReportsSection() {
       emailPlaceholder: "name@company.com",
       unlockCta: "立即验证解锁",
       unlocking: "后端授权验证中...",
-      unlockedNotice: "验证成功！下方所有白皮书已解锁，透过安全代理下载。",
-      alreadyNotice: "此邮箱已完成登记，下方白皮书已为您解锁。",
+      unlockedTitle: "白皮书专区已成功解锁！",
+      unlockedNotice: "感谢您的订阅与支持。全套 6 份专业行业白皮书已为您完整解锁，您可以直接点击下方按钮进行安全下载。",
+      alreadyNotice: "欢迎回来！此邮箱先前已完成登记，下方白皮书已为您直接解锁。",
       errorNotice: "请输入有效的电子邮箱地址后再试。",
       lockedDownload: "输入邮箱解锁下载",
       unlockedDownload: "安全下载 PDF 报告",
@@ -237,8 +241,9 @@ export default function IndustryReportsSection() {
       emailPlaceholder: "name@company.com",
       unlockCta: "Verify & Unlock",
       unlocking: "Authorizing...",
-      unlockedNotice: "Verified successfully! All whitepapers below are securely unlocked via download proxy.",
-      alreadyNotice: "This email is already registered. Whitepapers are unlocked.",
+      unlockedTitle: "Whitepapers Successfully Unlocked!",
+      unlockedNotice: "Thank you for subscribing. All 6 professional industry reports are now unlocked for secure download below.",
+      alreadyNotice: "Welcome back! This email is already registered; your whitepapers are unlocked.",
       errorNotice: "Please enter a valid business email address and try again.",
       lockedDownload: "Enter Email to Unlock",
       unlockedDownload: "Secure Download PDF",
@@ -262,7 +267,7 @@ export default function IndustryReportsSection() {
           </p>
         </div>
 
-        {/* Email Gate Box */}
+        {/* Email Gate Box / Success Card */}
         {!isUnlocked ? (
           <div style={{ maxWidth: "720px", margin: "0 auto 56px auto", backgroundColor: "#0A1628", borderRadius: "16px", padding: "40px", color: "#FFFFFF", boxShadow: "0 10px 30px rgba(10,22,40,0.15)" }}>
             <div style={{ textAlign: "center", marginBottom: "24px" }}>
@@ -324,10 +329,33 @@ export default function IndustryReportsSection() {
             )}
           </div>
         ) : (
-          <div style={{ maxWidth: "720px", margin: "0 auto 40px auto", backgroundColor: "#064E3B", border: "1px solid #059669", borderRadius: "12px", padding: "20px 24px", color: "#ECFDF5", display: "flex", alignItems: "center", gap: "12px" }}>
-            <CheckCircle2 size={22} color="#34D399" style={{ flexShrink: 0 }} />
-            <div style={{ fontSize: "14px", fontWeight: 600 }}>
-              {subscriptionState === "already" ? labels.alreadyNotice : labels.unlockedNotice}
+          <div
+            style={{
+              maxWidth: "720px",
+              margin: "0 auto 40px auto",
+              backgroundColor: "#064E3B",
+              border: "1px solid #059669",
+              borderRadius: "16px",
+              padding: "28px 32px",
+              color: "#ECFDF5",
+              boxShadow: "0 10px 25px -5px rgba(5, 150, 105, 0.25)",
+              animation: animateSuccess ? "successCardPop 500ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards" : "none",
+            }}
+            className="success-unlocked-card"
+          >
+            <div style={{ display: "flex", alignItems: "flex-start", gap: "16px" }}>
+              <div style={{ backgroundColor: "rgba(52, 211, 153, 0.2)", borderRadius: "50%", padding: "10px", color: "#34D399", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Sparkles size={26} className={animateSuccess ? "sparkle-spin" : ""} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <h4 style={{ fontSize: "18px", fontWeight: 700, color: "#FFFFFF", marginBottom: "6px", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span>{labels.unlockedTitle}</span>
+                  <CheckCircle2 size={18} color="#34D399" />
+                </h4>
+                <p style={{ fontSize: "14px", lineHeight: 1.6, color: "#D1FAE5", margin: 0 }}>
+                  {subscriptionState === "already" ? labels.alreadyNotice : labels.unlockedNotice}
+                </p>
+              </div>
             </div>
           </div>
         )}
@@ -456,8 +484,28 @@ export default function IndustryReportsSection() {
         @keyframes report-spin {
           to { transform: rotate(360deg); }
         }
+        @keyframes successCardPop {
+          0% {
+            opacity: 0;
+            transform: scale(0.92) translateY(10px);
+          }
+          70% {
+            transform: scale(1.02) translateY(-2px);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+          }
+        }
+        .sparkle-spin {
+          animation: sparkleSpin 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes sparkleSpin {
+          0% { transform: scale(1) rotate(0deg); }
+          100% { transform: scale(1.15) rotate(12deg); }
+        }
         @media (prefers-reduced-motion: reduce) {
-          .spin-icon { animation: none; }
+          .spin-icon, .sparkle-spin, .success-unlocked-card { animation: none !important; }
           .report-card, .report-btn { transition: none !important; }
         }
       `}</style>
