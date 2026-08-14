@@ -29,7 +29,13 @@ export const appRouter = router({
         }),
       )
       .mutation(async ({ input }) => {
-        return await subscribeToNewsletter(input.email, input.source ?? "industry_reports");
+        const result = await subscribeToNewsletter(input.email, input.source ?? "industry_reports");
+        const { generateReportToken } = await import("./downloadProxy");
+        const token = generateReportToken(input.email);
+        return {
+          ...result,
+          accessToken: token,
+        };
       }),
   }),
 

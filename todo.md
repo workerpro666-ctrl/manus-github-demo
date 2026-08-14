@@ -101,6 +101,7 @@
 
 ## Whitepaper Email Gate for Download
 
-- [ ] Design email verification state for unlocking PDF report downloads
-- [ ] Update IndustryReportsSection component so reports are locked until a valid business email is submitted
-- [ ] Verify unlock flow, email validation, and save checkpoint
+- [x] Hide raw report storage URLs from frontend code and resolve them via server-side manifest
+- [x] Run and document browser verification for email gate unlock and proxied PDF downloads
+
+- [x] Run browser-based verification of email gate and secure download proxy

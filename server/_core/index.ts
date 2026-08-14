@@ -36,6 +36,8 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   registerStorageProxy(app);
   registerOAuthRoutes(app);
+  const { registerDownloadProxy } = await import("../downloadProxy");
+  registerDownloadProxy(app);
   // tRPC API
   app.use(
     "/api/trpc",

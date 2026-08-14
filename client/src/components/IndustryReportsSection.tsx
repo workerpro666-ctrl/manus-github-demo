@@ -2,26 +2,27 @@
  * Industry Reports Section — Neo-Singularity Holdings Limited
  * =========================================================
  * Displays downloadable professional PDF reports generated with Typst.
- * Requires email verification before unlocking downloads.
+ * Requires server-validated email subscription and uses backend report IDs.
  */
 
 import { FileText, Download, Mail, Loader2, Lock, Unlock, CheckCircle2, AlertCircle } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trpc } from "@/lib/trpc";
 
 interface Report {
+  id: string;
   title: Record<string, string>;
   category: Record<string, string>;
   date: string;
   pages: string;
   size: string;
-  pdfUrl: string;
   description: Record<string, string>;
 }
 
 const REPORTS: Report[] = [
   {
+    id: "labor-market-2026",
     title: {
       "zh-TW": "香港勞工市場與輸入勞工計劃白皮書",
       "zh-CN": "香港劳工市场与输入劳工计划白皮书",
@@ -35,7 +36,6 @@ const REPORTS: Report[] = [
     date: "2026年6月",
     pages: "5 頁",
     size: "155 KB",
-    pdfUrl: "/manus-storage/main_4a56c4f3.pdf",
     description: {
       "zh-TW": "深入分析最新補充勞工優化計劃、行業缺口與企業合規管理實務，助您順利對接香港人力資源。",
       "zh-CN": "深入分析最新补充劳工优化计划、行业缺口与企业合规管理实务，助您顺利对接香港人力资源。",
@@ -43,6 +43,7 @@ const REPORTS: Report[] = [
     },
   },
   {
+    id: "construction-labor-2026",
     title: {
       "zh-TW": "香港建造與工程業輸入勞工與服務白皮書",
       "zh-CN": "香港建造与工程业输入劳工与服务白皮书",
@@ -56,7 +57,6 @@ const REPORTS: Report[] = [
     date: "2026年8月",
     pages: "6 頁",
     size: "526 KB",
-    pdfUrl: "/manus-storage/whitepaper_construction_c5f3f921.pdf",
     description: {
       "zh-TW": "剖析大型基建與房屋工程的人力缺口、技能審核與地盤安全合規流程。",
       "zh-CN": "剖析大型基建与房屋工程的人力缺口、技能审核与地盘安全合规流程。",
@@ -64,6 +64,7 @@ const REPORTS: Report[] = [
     },
   },
   {
+    id: "fnb-workforce-2026",
     title: {
       "zh-TW": "香港餐飲與酒店業人力配置與勞務白皮書",
       "zh-CN": "香港餐饮与酒店业人力配置与劳务白皮书",
@@ -77,7 +78,6 @@ const REPORTS: Report[] = [
     date: "2026年8月",
     pages: "6 頁",
     size: "523 KB",
-    pdfUrl: "/manus-storage/whitepaper_fnb_4deecb43.pdf",
     description: {
       "zh-TW": "應對連鎖餐飲擴展時的前線與廚房幫工短缺，提供合規招聘與排班指引。",
       "zh-CN": "应对连锁餐饮扩展时的前线与厨房帮工短缺，提供合规招聘与排班指引。",
@@ -85,6 +85,7 @@ const REPORTS: Report[] = [
     },
   },
   {
+    id: "retail-logistics-2026",
     title: {
       "zh-TW": "香港零售與跨境物流業人力資源白皮書",
       "zh-CN": "香港零售与跨境物流业人力资源白皮书",
@@ -98,7 +99,6 @@ const REPORTS: Report[] = [
     date: "2026年8月",
     pages: "6 頁",
     size: "478 KB",
-    pdfUrl: "/manus-storage/whitepaper_retail_20ef17cd.pdf",
     description: {
       "zh-TW": "聚焦智慧倉儲自動化與跨境電商爆發下的靈活用工與供應鏈人才配置。",
       "zh-CN": "聚焦智慧仓储自动化与跨境电商爆发下的灵活用工与供应链人才配置。",
@@ -106,6 +106,7 @@ const REPORTS: Report[] = [
     },
   },
   {
+    id: "healthcare-care-2026",
     title: {
       "zh-TW": "香港醫療護理與安老服務業人才白皮書",
       "zh-CN": "香港医疗护理与安老服务业人才白皮书",
@@ -119,7 +120,6 @@ const REPORTS: Report[] = [
     date: "2026年8月",
     pages: "6 頁",
     size: "500 KB",
-    pdfUrl: "/manus-storage/whitepaper_healthcare_ffb6bb13.pdf",
     description: {
       "zh-TW": "應對人口老齡化挑戰，探討跨境護理人員的專業認證、粵語培訓與院舍安頓。",
       "zh-CN": "应对人口老龄化挑战，探讨跨境护理人员的专业认证、粤语培训与院舍安顿。",
@@ -127,6 +127,7 @@ const REPORTS: Report[] = [
     },
   },
   {
+    id: "tech-ai-2026",
     title: {
       "zh-TW": "香港科技軟件與人工智能企業服務白皮書",
       "zh-CN": "香港科技软件与人工智能企业服务白皮书",
@@ -140,7 +141,6 @@ const REPORTS: Report[] = [
     date: "2026年8月",
     pages: "6 頁",
     size: "502 KB",
-    pdfUrl: "/manus-storage/whitepaper_tech_badf8149.pdf",
     description: {
       "zh-TW": "助力香港國際創科中心建設，吸引全球高端軟件工程師與AI專才的合規戰略。",
       "zh-CN": "助力香港国际创科中心建设，吸引全球高端软件工程师与AI专才的合规战略。",
@@ -153,13 +153,22 @@ export default function IndustryReportsSection() {
   const { lang } = useLanguage();
   const currentLang = ["zh-TW", "zh-CN", "en"].includes(lang) ? lang : "zh-TW";
   const [email, setEmail] = useState("");
+  const [accessToken, setAccessToken] = useState<string | null>(null);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [subscriptionState, setSubscriptionState] = useState<"idle" | "success" | "already" | "error">("idle");
   const subscribeMutation = trpc.newsletter.subscribe.useMutation();
 
+  useEffect(() => {
+    const savedToken = sessionStorage.getItem("ns_whitepaper_token");
+    if (savedToken) {
+      setAccessToken(savedToken);
+      setIsUnlocked(true);
+    }
+  }, []);
+
   const handleUnlock = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email || !email.includes("@")) {
+    if (!email || !email.includes("@") || email.length < 5) {
       setSubscriptionState("error");
       return;
     }
@@ -170,6 +179,10 @@ export default function IndustryReportsSection() {
         email,
         source: "whitepaper_download_gate",
       });
+      if (result.accessToken) {
+        sessionStorage.setItem("ns_whitepaper_token", result.accessToken);
+        setAccessToken(result.accessToken);
+      }
       setIsUnlocked(true);
       setSubscriptionState(result.alreadySubscribed ? "already" : "success");
     } catch {
@@ -181,54 +194,54 @@ export default function IndustryReportsSection() {
     "zh-TW": {
       badge: "專業智庫與白皮書",
       title: "行業研究報告與下載專區",
-      subtitle: "請先輸入您的商務電子郵件以解鎖並免費下載全部專業行業白皮書。",
+      subtitle: "請先輸入您的商務電子郵件以驗證並透過後端代理安全解鎖下載全部專業行業白皮書。",
       gateTitle: "輸入電郵解鎖全部白皮書下載",
-      gateSubtitle: "解鎖後即可一鍵下載全套 6 份深度行業研究報告，並自動接收最新政策與智庫動態。",
+      gateSubtitle: "通過後端授權驗證後即可安全下載全套 6 頁深度行業研究報告。",
       emailLabel: "商務電子郵件",
       emailPlaceholder: "name@company.com",
-      unlockCta: "立即解鎖下載",
-      unlocking: "驗證中...",
-      unlockedNotice: "驗證成功！下方所有白皮書已解鎖，您可以直接點擊下載。",
-      alreadyNotice: "此電郵已完成登記，下方白皮書已為您解鎖。",
+      unlockCta: "立即驗證解鎖",
+      unlocking: "後端授權驗證中...",
+      unlockedNotice: "驗證成功！下方所有白皮書已解鎖，透過安全代理下載。",
+      alreadyNotice: "此電郵已完成登記，下方白皮書已透過安全代理為您解鎖。",
       errorNotice: "請輸入有效的電子郵件地址後再試。",
       lockedDownload: "輸入電郵解鎖下載",
-      unlockedDownload: "下載 PDF 報告",
+      unlockedDownload: "安全下載 PDF 報告",
       pages: "頁數",
       size: "大小",
     },
     "zh-CN": {
       badge: "专业智库与白皮书",
       title: "行业研究报告与下载专区",
-      subtitle: "请先输入您的商务电子邮箱以解锁并免费下载全部专业行业白皮书。",
+      subtitle: "请先输入您的商务电子邮箱以验证并透过后端代理安全解锁下载全部专业行业白皮书。",
       gateTitle: "输入邮箱解锁全部白皮书下载",
-      gateSubtitle: "解锁后即可一键下载全套 6 份深度行业研究报告，并自动接收最新政策与智库动态。",
+      gateSubtitle: "通过后端授权验证后即可安全下载全套 6 份深度行业研究报告。",
       emailLabel: "商务电子邮箱",
       emailPlaceholder: "name@company.com",
-      unlockCta: "立即解锁下载",
-      unlocking: "验证中...",
-      unlockedNotice: "验证成功！下方所有白皮书已解锁，您可以直接点击下载。",
+      unlockCta: "立即验证解锁",
+      unlocking: "后端授权验证中...",
+      unlockedNotice: "验证成功！下方所有白皮书已解锁，透过安全代理下载。",
       alreadyNotice: "此邮箱已完成登记，下方白皮书已为您解锁。",
       errorNotice: "请输入有效的电子邮箱地址后再试。",
       lockedDownload: "输入邮箱解锁下载",
-      unlockedDownload: "下载 PDF 报告",
+      unlockedDownload: "安全下载 PDF 报告",
       pages: "页数",
       size: "大小",
     },
     en: {
       badge: "Think Tank & Whitepapers",
       title: "Industry Reports & Download Center",
-      subtitle: "Enter your business email below to unlock and download all professional whitepapers for free.",
+      subtitle: "Enter your business email below to verify and securely unlock all professional whitepapers.",
       gateTitle: "Enter Email to Unlock All Whitepapers",
-      gateSubtitle: "Instantly unlock and download all 6 in-depth industry reports and receive future updates.",
+      gateSubtitle: "Verify via server-backed token authorization to securely download all 6 in-depth industry reports.",
       emailLabel: "Business Email",
       emailPlaceholder: "name@company.com",
-      unlockCta: "Unlock Downloads",
-      unlocking: "Verifying...",
-      unlockedNotice: "Verified successfully! All whitepapers below are now unlocked for download.",
+      unlockCta: "Verify & Unlock",
+      unlocking: "Authorizing...",
+      unlockedNotice: "Verified successfully! All whitepapers below are securely unlocked via download proxy.",
       alreadyNotice: "This email is already registered. Whitepapers are unlocked.",
-      errorNotice: "Please enter a valid email address and try again.",
+      errorNotice: "Please enter a valid business email address and try again.",
       lockedDownload: "Enter Email to Unlock",
-      unlockedDownload: "Download PDF",
+      unlockedDownload: "Secure Download PDF",
       pages: "Pages",
       size: "Size",
     },
@@ -262,6 +275,7 @@ export default function IndustryReportsSection() {
 
             <form onSubmit={handleUnlock} noValidate style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
               <input
+                id="report-subscription-email"
                 type="email"
                 required
                 value={email}
@@ -360,7 +374,7 @@ export default function IndustryReportsSection() {
 
                 {isUnlocked ? (
                   <a
-                    href={report.pdfUrl}
+                    href={`/api/download-report?token=${encodeURIComponent(accessToken || "")}&reportId=${encodeURIComponent(report.id)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
