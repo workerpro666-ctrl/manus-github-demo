@@ -74,13 +74,10 @@
 - [x] Test newsletter subscription validation and duplicate handling via database execution and Vitest
 - [x] Save checkpoint for the complete newsletter subscription feature
 
-## FindGetFast (搵得迅勞務) Re-Branding
-
-- [x] Rebrand HKLabor.tsx as 搵得迅勞務 (FindGetFast Labor Services) with dedicated sub-brand identity
+## FindGetFast (搵得迅勞務) Re-Branding- [x] Rebrand HKLabor.tsx as 搵得迅勞務 (FindGetFast Labor Services) with dedicated sub-brand identity
 - [x] Integrate labor-specific news feed into the brand page
 - [x] Embed the Labor Whitepaper download card directly into the brand page
 - [x] Add compliant anonymized practice case studies and client success frameworks
 - [x] Update Header navigation and LanguageContext across all languages
 - [x] Verify responsive layout, test coverage, and save checkpoint
-
-- [x] Sync Header navigation and mobile menu labels with LanguageContext for FindGetFast (搵得迅勞務)
+- [x] Sync Header navigation and mobile menu labels with LanguageContext for FindGetFast (搵得迅勞務))
