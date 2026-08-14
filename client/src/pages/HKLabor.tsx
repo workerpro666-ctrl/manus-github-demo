@@ -19,6 +19,8 @@ export default function HKLabor() {
     return cat.includes("勞工") || cat.includes("輸入勞工") || cat.includes("補充勞工");
   }).slice(0, 3);
 
+  const FINDGETFAST_HERO_IMAGE = "/manus-storage/findgetfast-labor-hero_f338084d.jpg";
+
   const content = {
     "zh-TW": {
       badge: "搵得迅勞務 · 專業勞務品牌",
@@ -317,6 +319,7 @@ export default function HKLabor() {
         {/* Hero Section */}
         <section style={{ backgroundColor: "#0A1628", padding: "80px 0 96px", color: "#FFFFFF", position: "relative", overflow: "hidden" }}>
           <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 24px", position: "relative", zIndex: 10 }}>
+            <div className="labor-hero-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.05fr) minmax(360px, 0.95fr)", alignItems: "center", gap: "64px" }}>
             <div style={{ maxWidth: "760px" }}>
               <span className="ns-badge ns-badge-dot" style={{ backgroundColor: "rgba(0,196,167,0.15)", color: "#00C4A7", border: "1px solid rgba(0,196,167,0.3)", marginBottom: "20px", display: "inline-block" }}>
                 {content.badge}
@@ -365,6 +368,10 @@ export default function HKLabor() {
                   <span>{content.ctaSecondary}</span>
                 </a>
               </div>
+            </div>
+            <div className="labor-hero-image" style={{ minHeight: "390px", borderRadius: "12px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.14)", boxShadow: "0 18px 50px rgba(0,0,0,0.24)", backgroundColor: "#12243A" }}>
+              <img src={FINDGETFAST_HERO_IMAGE} alt={currentLang === "en" ? "FindGetFast labor services consultant with a diverse workforce in Hong Kong" : currentLang === "zh-CN" ? "搵得迅劳务顾问与香港多元化工作团队" : "搵得迅勞務顧問與香港多元化工作團隊"} style={{ width: "100%", height: "100%", minHeight: "390px", objectFit: "cover", objectPosition: "center", display: "block" }} />
+            </div>
             </div>
           </div>
         </section>
@@ -650,6 +657,9 @@ export default function HKLabor() {
 
       <style>{`
         @media (max-width: 1024px) {
+          .labor-hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
+          .labor-hero-image { min-height: 300px !important; }
+          .labor-hero-image img { min-height: 300px !important; }
           .services-grid, .news-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
           }

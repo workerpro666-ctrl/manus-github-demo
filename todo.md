@@ -44,7 +44,7 @@
 - [x] Add accessible category filters to the homepage News Center for labor services, outbound and cross-border, and AI technology
 - [x] Add a same-category related articles section with three recommendations to NewsDetail
 - [x] Create editable enterprise case-study data structures for CrossBorder and Consulting pages
-- [x] Add case-study sections without fabricating customer names, testimonials,- [x] Add case-study sections without fabricating customer names, testimonials, ratings, or unsupported results
+- [x] Add case-study sections without fabricating customer names, testimonials, ratings, or unsupported results
 - [x] Verify category filtering, related article routing, responsive layouts, and empty states
 - [x] Save a checkpoint after the requested discovery and case-study UX changes
 
@@ -74,10 +74,18 @@
 - [x] Test newsletter subscription validation and duplicate handling via database execution and Vitest
 - [x] Save checkpoint for the complete newsletter subscription feature
 
-## FindGetFast (搵得迅勞務) Re-Branding- [x] Rebrand HKLabor.tsx as 搵得迅勞務 (FindGetFast Labor Services) with dedicated sub-brand identity
+## FindGetFast (搵得迅勞務) Re-Branding
+
+- [x] Rebrand HKLabor.tsx as 搵得迅勞務 (FindGetFast Labor Services) with dedicated sub-brand identity
 - [x] Integrate labor-specific news feed into the brand page
 - [x] Embed the Labor Whitepaper download card directly into the brand page
 - [x] Add compliant anonymized practice case studies and client success frameworks
 - [x] Update Header navigation and LanguageContext across all languages
 - [x] Verify responsive layout, test coverage, and save checkpoint
-- [x] Sync Header navigation and mobile menu labels with LanguageContext for FindGetFast (搵得迅勞務))
+- [x] Sync Header navigation and mobile menu labels with LanguageContext for FindGetFast (搵得迅勞務)
+
+## FindGetFast Hero Image
+
+- [x] Generate a professional Hong Kong labor-services hero image aligned with Neo-Singularity VI
+- [x] Integrate the generated image into the FindGetFast labor-services hero section
+- [x] Verify desktop and mobile hero rendering
