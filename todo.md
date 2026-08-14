@@ -76,9 +76,11 @@
 
 ## FindGetFast (搵得迅勞務) Re-Branding
 
-- [ ] Rebrand HKLabor.tsx as 搵得迅勞務 (FindGetFast Labor Services) with dedicated sub-brand identity
-- [ ] Integrate labor-specific news feed into the brand page
-- [ ] Embed the Labor Whitepaper download card directly into the brand page
-- [ ] Add compliant anonymized practice case studies and client success frameworks
-- [ ] Update Header navigation and LanguageContext across all languages
-- [ ] Verify responsive layout, test coverage, and save checkpoint
+- [x] Rebrand HKLabor.tsx as 搵得迅勞務 (FindGetFast Labor Services) with dedicated sub-brand identity
+- [x] Integrate labor-specific news feed into the brand page
+- [x] Embed the Labor Whitepaper download card directly into the brand page
+- [x] Add compliant anonymized practice case studies and client success frameworks
+- [x] Update Header navigation and LanguageContext across all languages
+- [x] Verify responsive layout, test coverage, and save checkpoint
+
+- [x] Sync Header navigation and mobile menu labels with LanguageContext for FindGetFast (搵得迅勞務)

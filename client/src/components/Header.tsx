@@ -43,7 +43,7 @@ export default function Header() {
     { label: t.nav.services, href: isHome ? "#services" : "/#services" },
     { label: t.nav.about, href: "/about" },
     {
-      label: lang === "zh-TW" ? "香港勞工服務" : lang === "zh-CN" ? "香港劳工服务" : "HK Labor",
+      label: lang === "zh-TW" ? "搵得迅勞務" : lang === "zh-CN" ? "搵得迅劳务" : "FindGetFast",
       href: "/services/hk-labor",
     },
     { label: t.nav.insights, href: isHome ? "#insights" : "/#insights" },
