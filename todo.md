@@ -92,9 +92,9 @@
 
 ## 10 Recent News & 5 Industry Whitepapers
 
-- [ ] Verify 10 recent news items from the past 3 months (Labor, Outbound, AI, Construction, F&B/Retail)
-- [ ] Insert 10 news articles into database in Traditional Chinese, Simplified Chinese, and English
-- [ ] Research and structure 5 professional industry whitepapers (Construction, F&B, Retail/Logistics, Healthcare/Care, Tech & AI)
-- [ ] Compile 5 whitepapers into PDFs using Typst and upload to storage
+- [ ] Verify 10 recent news items from the past 3 months with authority sources and notes
+- [ ] Insert verified news articles into database in Traditional Chinese, Simplified Chinese, and English
+- [ ] Research and structure 5 professional industry whitepapers with cited sources
+- [ ] Compile 5 whitepapers into PDFs and upload to storage
 - [ ] Add all 5 whitepapers to IndustryReportsSection download area
 - [ ] Verify frontend rendering, download links, and save checkpoint
