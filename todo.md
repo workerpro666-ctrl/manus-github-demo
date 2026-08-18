@@ -115,3 +115,9 @@
 
 - [x] Trigger unlock state and capture verification screenshot of the success message card
 - [x] Save final checkpoint after complete unlock success animation verification
+
+## Git GitHub Push
+
+- [ ] Check git status and existing remotes
+- [ ] Commit all latest changes with clear description
+- [ ] Push to GitHub repository
